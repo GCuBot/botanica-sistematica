@@ -1,5 +1,8 @@
 import { StudyEntry } from "@/data/studyLibrary";
 
+const iberaReference = "https://www.mec.gob.ar/descargas/Bibliograf%C3%ADa/Geograf%C3%ADa%20de%20Corrientes/Corrientes%20-%20Dimensi%C3%B3n%20ambiental%20del%20espacio%20geogr%C3%A1fico.pdf#page=29";
+const camposReference = "https://argentina.gob.ar/sites/default/files/voluntariado_pf_campo_san_juan_if-2025-15776538-apn-rnspfcsjapnac.pdf#page=8";
+
 const sourceDocument = "Ecorregiones2025 completa.pdf";
 
 export const ecoregionEntries: StudyEntry[] = [
@@ -8,8 +11,8 @@ export const ecoregionEntries: StudyEntry[] = [
     title: "Chaco húmedo",
     subtitle: "Sector oriental de la región chaqueña",
     category: "Región chaqueña",
-    image: "/study/ecoregions/chaco.jpg",
-    imageAlt: "Quebrachos y especies características del Chaco",
+    image: "/study/ecoregions/chaco-ambientes.jpg",
+    imageAlt: "Contraste entre el bosque seco y los humedales del Chaco",
     keyDiagnostic: "Bosques, sabanas y humedales de clima cálido, próximos a los ríos Paraná y Paraguay y con lluvias relativamente abundantes.",
     traits: [
       "Ocupa el sector oriental del Chaco, donde las precipitaciones son mayores.",
@@ -22,8 +25,8 @@ export const ecoregionEntries: StudyEntry[] = [
     examples: [
       { name: "Schinopsis balansae", note: "quebracho colorado chaqueño" },
       { name: "Aspidosperma quebracho-blanco", note: "quebracho blanco" },
-      { name: "Copernicia alba", note: "caranday" },
-      { name: "Gossypium hirsutum", note: "cultivo de algodón" },
+      { name: "Copernicia alba", note: "caranday", family: "Arecaceae" },
+      { name: "Gossypium hirsutum", note: "cultivo de algodón", family: "Malvaceae" },
     ],
     keywords: ["Chaco oriental", "quebrachal", "Formosa", "Paraná", "Paraguay", "algodón", "humedal"],
     source: { document: sourceDocument, pages: "10-17" },
@@ -46,9 +49,9 @@ export const ecoregionEntries: StudyEntry[] = [
     confusion: "El Monte es todavía más árido y está dominado por arbustos, sin un estrato arbóreo continuo.",
     examples: [
       { name: "Schinopsis lorentzii", note: "quebracho colorado santiagueño" },
-      { name: "Neltuma kuntzei", note: "itín" },
-      { name: "Geoffroea decorticans", note: "chañar" },
-      { name: "Parkinsonia aculeata", note: "cina-cina" },
+      { name: "Neltuma kuntzei", note: "itín", family: "Fabaceae" },
+      { name: "Geoffroea decorticans", note: "chañar", family: "Fabaceae" },
+      { name: "Parkinsonia aculeata", note: "cina-cina", family: "Fabaceae" },
     ],
     keywords: ["Chaco occidental", "xerófilo", "quebracho", "itín", "chañar", "estación seca"],
     source: { document: sourceDocument, pages: "10-17" },
@@ -70,10 +73,11 @@ export const ecoregionEntries: StudyEntry[] = [
     lookFor: "Bosques abiertos de algarrobos o caldenes intercalados con sabanas y palmares.",
     confusion: "La Pampa está dominada por pastizales sin árboles; el Espinal conserva un componente leñoso marcado.",
     examples: [
-      { name: "Neltuma affinis", note: "ñandubay" },
-      { name: "Neltuma alba", note: "algarrobo blanco" },
-      { name: "Neltuma caldenia", note: "caldén" },
-      { name: "Butia yatay", note: "palmera yatay" },
+      { name: "Neltuma affinis", note: "ñandubay", family: "Fabaceae" },
+      { name: "Neltuma nigra", note: "algarrobo negro", family: "Fabaceae" },
+      { name: "Neltuma alba", note: "algarrobo blanco", family: "Fabaceae" },
+      { name: "Neltuma caldenia", note: "caldén", family: "Fabaceae" },
+      { name: "Butia yatay", note: "palmera yatay", family: "Arecaceae" },
     ],
     keywords: ["algarrobal", "caldenal", "ñandubay", "Entre Ríos", "La Pampa", "El Palmar"],
     source: { document: sourceDocument, pages: "18-24" },
@@ -95,6 +99,7 @@ export const ecoregionEntries: StudyEntry[] = [
     lookFor: "Paisaje árido de arbustos bajos y separados, con jarillas muy resinosas.",
     confusion: "La Estepa Patagónica comparte la aridez, pero es más fría, ventosa y presenta matorrales achaparrados y coirones.",
     examples: [
+      { name: "Neltuma spp.", note: "arbustos del Monte", family: "Fabaceae" },
       { name: "Larrea divaricata", note: "jarilla" },
       { name: "Larrea cuneifolia", note: "jarilla de hojas convergentes" },
       { name: "Vitis vinifera", note: "vid cultivada bajo riego" },
@@ -120,10 +125,10 @@ export const ecoregionEntries: StudyEntry[] = [
     lookFor: "Relieve llano, clima templado y matriz de pastizal o cultivos extensivos.",
     confusion: "Campos y Malezales también es un pastizal, pero subtropical, más húmedo y dominado por gramíneas C4.",
     examples: [
-      { name: "Nassella spp.", note: "flechillas" },
-      { name: "Piptochaetium spp.", note: "flechillas" },
+      { name: "Nassella spp.", note: "flechillas", family: "Poaceae" },
+      { name: "Piptochaetium spp.", note: "flechillas", family: "Poaceae" },
       { name: "Schoenoplectus californicus", note: "junco de lagunas" },
-      { name: "Glycine max", note: "soja, cultivo extensivo" },
+      { name: "Glycine max", note: "soja, cultivo extensivo", family: "Fabaceae" },
     ],
     keywords: ["pastizal", "flechilla", "llanura", "Buenos Aires", "agricultura", "ganadería", "soja", "trigo"],
     source: { document: sourceDocument, pages: "30-34" },
@@ -146,9 +151,9 @@ export const ecoregionEntries: StudyEntry[] = [
     confusion: "La Selva Paranaense no presenta el mismo ordenamiento en pisos altitudinales y ocupa principalmente Misiones.",
     examples: [
       { name: "Cedrela angustifolia", note: "cedro de la selva de transición" },
-      { name: "Blepharocalyx salicifolia", note: "horco molle" },
-      { name: "Tipuana tipu", note: "tipa" },
-      { name: "Podocarpus parlatorei", note: "pino del cerro del bosque montano" },
+      { name: "Blepharocalyx salicifolia", note: "horco molle", family: "Myrtaceae" },
+      { name: "Tipuana tipu", note: "tipa", family: "Fabaceae" },
+      { name: "Podocarpus parlatorei", note: "pino del cerro del bosque montano", family: "Podocarpaceae" },
     ],
     keywords: ["selva tucumano-boliviana", "NOA", "neblina", "piso altitudinal", "bosque montano", "tipa", "horco molle"],
     source: { document: sourceDocument, pages: "36-44" },
@@ -171,10 +176,10 @@ export const ecoregionEntries: StudyEntry[] = [
     confusion: "Yungas se organiza por pisos montanos; la Selva Paranaense ocupa un bloque húmedo del nordeste.",
     examples: [
       { name: "Aspidosperma polyneuron", note: "palo rosa" },
-      { name: "Araucaria angustifolia", note: "pino Paraná" },
-      { name: "Euterpe edulis", note: "palmito" },
-      { name: "Syagrus romanzoffiana", note: "pindó" },
-      { name: "Pinus elliottii", note: "forestal exótico cultivado" },
+      { name: "Araucaria angustifolia", note: "pino Paraná", family: "Araucariaceae" },
+      { name: "Euterpe edulis", note: "palmito", family: "Arecaceae" },
+      { name: "Syagrus romanzoffiana", note: "pindó", family: "Arecaceae" },
+      { name: "Pinus elliottii", note: "forestal exótico cultivado", family: "Pinaceae" },
     ],
     keywords: ["Misiones", "Iguazú", "selva Atlántica", "palo rosa", "pino Paraná", "palmito", "yerba mate"],
     source: { document: sourceDocument, pages: "45-53" },
@@ -184,7 +189,7 @@ export const ecoregionEntries: StudyEntry[] = [
     title: "Delta e islas del Paraná",
     subtitle: "Selva ribereña y humedales fluviales",
     category: "Selvas y humedales",
-    image: "/study/ecoregions/humedales.jpg",
+    image: "/study/ecoregions/delta-islas-parana.jpg",
     imageAlt: "Paisaje de humedales y vegetación acuática",
     keyDiagnostic: "Mosaico de selvas ribereñas, pajonales y ambientes inundables modelados por el río Paraná.",
     traits: [
@@ -196,9 +201,9 @@ export const ecoregionEntries: StudyEntry[] = [
     lookFor: "Ambientes insulares inundables con bosque en sectores altos y vegetación palustre en los bajos.",
     confusion: "Esteros del Iberá es un gran sistema interior de lagunas, esteros y bañados de Corrientes.",
     examples: [
-      { name: "Erythrina crista-galli", note: "ceibo" },
+      { name: "Erythrina crista-galli", note: "ceibo", family: "Fabaceae" },
       { name: "Salix humboldtiana", note: "sauce criollo" },
-      { name: "Syagrus romanzoffiana", note: "pindó en sectores septentrionales" },
+      { name: "Syagrus romanzoffiana", note: "pindó en sectores septentrionales", family: "Arecaceae" },
     ],
     keywords: ["Delta", "Paraná", "isla", "selva marginal", "inundación", "ceibo", "sauce criollo"],
     source: { document: sourceDocument, pages: "54-55" },
@@ -208,7 +213,7 @@ export const ecoregionEntries: StudyEntry[] = [
     title: "Esteros del Iberá",
     subtitle: "Macrohumedal de Corrientes",
     category: "Selvas y humedales",
-    image: "/study/ecoregions/humedales.jpg",
+    image: "/study/ecoregions/esteros-ibera.jpg",
     imageAlt: "Esteros, lagunas y plantas acuáticas del Iberá",
     keyDiagnostic: "Sistema interconectado de esteros, bañados, lagos someros y cursos de agua en el centro-norte de Corrientes.",
     traits: [
@@ -222,7 +227,8 @@ export const ecoregionEntries: StudyEntry[] = [
     examples: [
       { name: "Eichhornia crassipes", note: "camalote" },
       { name: "Victoria cruziana", note: "irupé" },
-      { name: "Cyperaceae y Poaceae", note: "componentes de esteros y bañados" },
+      { name: "Paspalum durifolium", note: "pajonales en las márgenes del agua", family: "Poaceae", reference: iberaReference },
+      { name: "Copernicia alba", note: "caranday en lomadas arenosas", family: "Arecaceae", reference: iberaReference },
     ],
     keywords: ["Corrientes", "humedal", "estero", "bañado", "camalote", "irupé", "embalsado"],
     source: { document: sourceDocument, pages: "56" },
@@ -232,7 +238,7 @@ export const ecoregionEntries: StudyEntry[] = [
     title: "Campos y Malezales",
     subtitle: "Pastizales subtropicales del nordeste",
     category: "Selvas y humedales",
-    image: "/study/ecoregions/humedales.jpg",
+    image: "/study/ecoregions/campos-malezales.jpg",
     imageAlt: "Paisaje húmedo del nordeste argentino",
     keyDiagnostic: "Pastizales subtropicales húmedos dominados principalmente por gramíneas tropicales C4.",
     traits: [
@@ -244,8 +250,10 @@ export const ecoregionEntries: StudyEntry[] = [
     lookFor: "Pastizal húmedo subtropical extenso, sin la matriz selvática cerrada de Misiones.",
     confusion: "La Pampa es templada y sus pastizales originales presentan predominio de gramíneas C3.",
     examples: [
-      { name: "Poaceae C4", note: "componente dominante del pastizal" },
-      { name: "Malezales", note: "pastizales altos de sectores húmedos" },
+      { name: "Andropogon lateralis", note: "pastizales de Campo San Juan", family: "Poaceae", reference: camposReference },
+      { name: "Paspalum urvillei", note: "sabanas de Campo San Juan", family: "Poaceae", reference: camposReference },
+      { name: "Panicum bergii", note: "sabanas de Campo San Juan", family: "Poaceae", reference: camposReference },
+
     ],
     keywords: ["Corrientes", "Misiones", "pastizal subtropical", "C4", "malezal", "campo"],
     source: { document: sourceDocument, pages: "57-58" },
@@ -270,8 +278,8 @@ export const ecoregionEntries: StudyEntry[] = [
       { name: "Nothofagus dombeyi", note: "coihue" },
       { name: "Nothofagus pumilio", note: "lenga" },
       { name: "Nothofagus antarctica", note: "ñire" },
-      { name: "Araucaria araucana", note: "pehuén" },
-      { name: "Fitzroya cupressoides", note: "alerce" },
+      { name: "Araucaria araucana", note: "pehuén", family: "Araucariaceae" },
+      { name: "Fitzroya cupressoides", note: "alerce", family: "Cupressaceae" },
     ],
     keywords: ["Patagonia", "Nothofagus", "coihue", "lenga", "ñire", "pehuén", "selva valdiviana"],
     source: { document: sourceDocument, pages: "59-64" },
@@ -293,9 +301,10 @@ export const ecoregionEntries: StudyEntry[] = [
     lookFor: "Altiplano elevado con vegetación baja y abierta, tolares y pastizales duros.",
     confusion: "Prepuna está a menor altura, es más cálida y conserva abundantes cactáceas y bromeliáceas.",
     examples: [
-      { name: "Parastrephia quadrangularis", note: "tola" },
-      { name: "Poa y Festuca", note: "gramíneas de altura" },
-      { name: "Polylepis tomentella", note: "queñoa" },
+      { name: "Parastrephia quadrangularis", note: "tola", family: "Asteraceae" },
+      { name: "Distichlis sp.", note: "pelo de chancho en suelos salinos", family: "Poaceae" },
+      { name: "Poa, Festuca y Jarava", note: "gramíneas de altura", family: "Poaceae" },
+      { name: "Polylepis tomentella", note: "queñoa", family: "Rosaceae" },
     ],
     keywords: ["altiplano", "tolar", "queñoa", "3500 metros", "frío", "seco", "lluvia estival"],
     source: { document: sourceDocument, pages: "67-69" },
@@ -305,7 +314,7 @@ export const ecoregionEntries: StudyEntry[] = [
     title: "Prepuna",
     subtitle: "Laderas y quebradas secas del noroeste",
     category: "Estepas de altura",
-    image: "/study/ecoregions/puna.jpg",
+    image: "/study/ecoregions/prepuna.jpg",
     imageAlt: "Paisaje árido de altura del noroeste argentino",
     keyDiagnostic: "Laderas áridas de 1000-3400 m con arbustos, cactáceas columnares y bromeliáceas.",
     traits: [
@@ -317,9 +326,11 @@ export const ecoregionEntries: StudyEntry[] = [
     lookFor: "Quebradas secas con grandes cactus columnares y arbustos dispersos.",
     confusion: "Hacia la Puna disminuyen marcadamente las cactáceas y bromeliáceas; hacia el Chaco reaparecen árboles.",
     examples: [
-      { name: "Cactaceae", note: "cactus columnares característicos" },
+      { name: "Jarava sp.", note: "pastizales de las quebradas", family: "Poaceae" },
+      { name: "Trichocereus atacamensis", note: "cardón" },
+      { name: "Trichocereus terscheckii", note: "cactus columnar" },
       { name: "Bromeliaceae", note: "bromeliáceas terrestres" },
-      { name: "Prosopis/Neltuma", note: "arbustos y pequeños árboles en sectores bajos" },
+      { name: "Prosopis/Neltuma", note: "arbustos y pequeños árboles en sectores bajos", family: "Fabaceae" },
     ],
     keywords: ["quebrada", "cactus", "bromelia", "NOA", "ladera", "lluvia estival"],
     source: { document: sourceDocument, pages: "70-71" },
@@ -329,7 +340,7 @@ export const ecoregionEntries: StudyEntry[] = [
     title: "Altos Andes",
     subtitle: "Alta montaña por encima de 4000 m",
     category: "Estepas de altura",
-    image: "/study/ecoregions/puna.jpg",
+    image: "/study/ecoregions/altos-andes.jpg",
     imageAlt: "Paisaje frío y abierto de alta montaña",
     keyDiagnostic: "Ambiente de alta montaña extremadamente frío, con nieve, roquedales y vegetación muy escasa en cojines y rosetas.",
     traits: [
@@ -341,9 +352,10 @@ export const ecoregionEntries: StudyEntry[] = [
     lookFor: "Roquedales y nieve con matas aisladas, gramíneas duras y plantas en cojín.",
     confusion: "La Puna es una meseta algo más baja y presenta tolares y mayor continuidad de vegetación.",
     examples: [
-      { name: "Festuca, Poa y Deyeuxia", note: "gramíneas C3 de altura" },
-      { name: "Azorella spp.", note: "plantas en cojín" },
-      { name: "Adesmia spp.", note: "arbustos rastreros" },
+      { name: "Festuca argentinensis", note: "gramínea altoandina", family: "Poaceae", reference: "https://buscador.floraargentina.edu.ar/species/details/21913" },
+      { name: "Jarava, Poa y Deyeuxia", note: "gramíneas C3 de altura", family: "Poaceae" },
+      { name: "Azorella spp.", note: "plantas en cojín", family: "Apiaceae" },
+      { name: "Adesmia spp.", note: "arbustos rastreros", family: "Fabaceae" },
     ],
     keywords: ["4000 metros", "alta montaña", "cojín", "roseta", "nieve", "Festuca", "Azorella"],
     source: { document: sourceDocument, pages: "72-73" },
@@ -365,8 +377,8 @@ export const ecoregionEntries: StudyEntry[] = [
     lookFor: "Meseta abierta, suelo desnudo, viento intenso, arbustos bajos y matas duras de gramíneas.",
     confusion: "Los Bosques Patagónicos se ubican hacia la cordillera húmeda y poseen cobertura arbórea continua.",
     examples: [
-      { name: "Azorella prolifera", note: "neneo, arbusto en cojín" },
-      { name: "Festuca y Pappostipa", note: "coirones" },
+      { name: "Azorella prolifera", note: "neneo, arbusto en cojín", family: "Apiaceae" },
+      { name: "Festuca y Pappostipa", note: "coirones", family: "Poaceae" },
       { name: "Ovis aries", note: "ganadería ovina como actividad dominante" },
     ],
     keywords: ["Patagonia", "coirón", "neneo", "viento", "oveja", "sobrepastoreo", "meseta"],
@@ -377,7 +389,7 @@ export const ecoregionEntries: StudyEntry[] = [
     title: "Islas Malvinas",
     subtitle: "Pastizales oceánicos y turberas",
     category: "Patagonia",
-    image: "/study/ecoregions/estepa-patagonica.jpg",
+    image: "/study/ecoregions/islas-malvinas.jpg",
     imageAlt: "Vegetación baja de ambientes australes",
     keyDiagnostic: "Ambiente oceánico frío con turberas ácidas y pastizales de gramíneas resistentes al viento.",
     traits: [
@@ -390,7 +402,7 @@ export const ecoregionEntries: StudyEntry[] = [
     confusion: "La Estepa Patagónica continental es más árida y posee matorrales xerófilos y coironales.",
     examples: [
       { name: "Sphagnum spp.", note: "musgos formadores de turba" },
-      { name: "Poa flabellata", note: "pasto tussock" },
+      { name: "Poa flabellata", note: "pasto tussock", family: "Poaceae" },
     ],
     keywords: ["Malvinas", "turbera", "Sphagnum", "tussock", "Poa flabellata", "oceánico"],
     source: { document: sourceDocument, pages: "77-80" },
@@ -400,8 +412,8 @@ export const ecoregionEntries: StudyEntry[] = [
     title: "Antártida",
     subtitle: "Desierto polar",
     category: "Patagonia",
-    image: "/study/ecoregions/estepa-patagonica.jpg",
-    imageAlt: "Vegetación baja adaptada a ambientes fríos y ventosos",
+    image: "/study/ecoregions/antartida.jpg",
+    imageAlt: "Deschampsia y Colobanthus en la Antártida",
     keyDiagnostic: "Vegetación terrestre extremadamente escasa, restringida a áreas costeras libres de nieve durante el verano.",
     traits: [
       "Predominan musgos, líquenes y algas.",
@@ -412,9 +424,9 @@ export const ecoregionEntries: StudyEntry[] = [
     lookFor: "Sustratos rocosos costeros con parches muy pequeños de vegetación durante el verano.",
     confusion: "Malvinas tiene pastizales y turberas extensas; la Antártida posee una cobertura vascular mínima.",
     examples: [
-      { name: "Deschampsia antarctica", note: "gramínea nativa" },
-      { name: "Colobanthus sp.", note: "cariofilácea nativa" },
-      { name: "Poa annua", note: "gramínea exótica invasora" },
+      { name: "Deschampsia antarctica", note: "gramínea nativa", family: "Poaceae" },
+      { name: "Colobanthus quitensis", note: "cariofilácea nativa" },
+      { name: "Poa annua", note: "gramínea exótica invasora", family: "Poaceae" },
     ],
     keywords: ["Antártida", "desierto polar", "Deschampsia", "Colobanthus", "liquen", "musgo", "Poa annua"],
     source: { document: sourceDocument, pages: "81-83" },
