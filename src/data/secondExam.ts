@@ -38,19 +38,23 @@ export const secondExamEntries: StudyEntry[] = [
     keyDiagnostic: "Conos femeninos leñosos con numerosas escamas ovulíferas, dos óvulos por escama y semillas aladas.",
     traits: [
       "Hojas aciculares o lineares, a veces acompañadas por hojas escamiformes.",
-      "En Pinus y Cedrus se distinguen macroblastos y braquiblastos.",
+      "Pinus y Cedrus tienen brotes largos (macroblastos) y brotes cortos (braquiblastos). En ambos, la clave está en cuántas acículas nacen de cada brote corto.",
       "Plantas diclino-monoicas; conos masculinos y femeninos en el mismo individuo.",
       "Estróbilos femeninos con numerosas escamas y dos semillas potenciales por escama.",
     ],
-    lookFor: "Número y disposición de acículas, presencia de braquiblastos y consistencia del cono maduro.",
+    lookFor: "Compará la base de las acículas en los brotes jóvenes y en los más viejos de una misma rama.",
     confusion: "Casuarina tiene tallos fotosintéticos articulados y semillas protegidas: es una angiosperma, no una conífera.",
     examples: [
-      { name: "Pinus elliottii", note: "pino forestal cultivado en Misiones" },
-      { name: "Pinus taeda", note: "pino forestal de importancia económica" },
-      { name: "Cedrus spp.", note: "cedros ornamentales con macro y braquiblastos" },
-      { name: "Abies y Picea", note: "abetos con crecimiento sólo en macroblastos" },
+      {
+        name: "Picea", note: "Como Abies, tiene acículas solitarias. Al caer dejan pequeñas salientes leñosas que vuelven áspera la ramita.",
+        oral: [
+          { species: "Picea abies", common: "abeto rojo", source: "https://26.bdigital.uncu.edu.ar/ficha/20035" },
+        ],
+      },
+      { name: "Pinus elliottii", note: "Pino forestal cultivado en Misiones. Acículas en fascículos de 2 o 3." },
+      { name: "Pinus taeda", note: "Pino forestal de importancia económica. Acículas generalmente en fascículos de 3." },
     ],
-    keywords: ["pino", "cedro", "abeto", "acícula", "braquiblasto", "macroblasto", "cono", "semilla alada"],
+    keywords: ["Pinus", "Cedrus", "Abies", "fascículo", "roseta", "vaina", "pino", "cedro", "abeto", "acícula", "braquiblasto", "macroblasto", "cono", "semilla alada"],
     source: { document: "Coníferas Agro 2026.pdf", pages: "3-20" },
   },
   {
@@ -139,7 +143,12 @@ export const secondExamEntries: StudyEntry[] = [
     lookFor: "Aroma, glándulas translúcidas en las hojas, disco bajo el ovario y organización del androceo.",
     confusion: "Las flores de distintas especies de Citrus son muy parecidas; para separarlas se necesitan también hojas, ramas y frutos.",
     examples: [
-      { name: "Ruta spp.", note: "rudas con diez estambres libres" },
+      {
+        name: "Ruta spp.", note: "rudas con diez estambres libres",
+        oral: [
+          { species: "Ruta graveolens", common: "ruda", source: "https://www.argentina.gob.ar/sites/default/files/capitulo_xvi_correctivosactualiz_2025-06.pdf#page=51" },
+        ],
+      },
       { name: "Citrus sinensis", note: "naranjo dulce" },
       { name: "Citrus limon", note: "limonero" },
       { name: "Citrus reticulata", note: "mandarino" },
@@ -165,7 +174,12 @@ export const secondExamEntries: StudyEntry[] = [
     lookFor: "Un único estilo central entre numerosos estambres, ovario ínfero y hojas con glándulas aromáticas.",
     confusion: "Maleae de Rosaceae también tiene ovario ínfero y numerosos estambres, pero presenta varios estilos por su gineceo pluricarpelar.",
     examples: [
-      { name: "Eucalyptus spp.", note: "flores con opérculo y fruto cápsula" },
+      {
+        name: "Eucalyptus spp.", note: "flores con opérculo y fruto cápsula",
+        oral: [
+          { species: "Eucalyptus globulus", common: "eucalipto", source: "https://www.argentina.gob.ar/sites/default/files/manual_toxi.pdf#page=197" },
+        ],
+      },
       { name: "Acca sellowiana", note: "falso guayabo" },
       { name: "Psidium guajava", note: "guayabo" },
       { name: "Eugenia uniflora", note: "pitanga" },
@@ -192,8 +206,19 @@ export const secondExamEntries: StudyEntry[] = [
     confusion: "El calículo parece un segundo cáliz, pero está formado por brácteas externas.",
     examples: [
       { name: "Gossypium hirsutum", note: "algodonero; pelos seminales textiles" },
-      { name: "Hibiscus spp.", note: "ornamentales con columna estaminal evidente" },
-      { name: "Sida y Abutilon", note: "géneros frecuentes entre las malezas" },
+      {
+        name: "Hibiscus spp.", note: "ornamentales con columna estaminal evidente",
+        oral: [
+          { species: "Hibiscus syriacus", common: "rosa de Siria", source: "https://sedici.unlp.edu.ar/bitstream/handle/10915/182758/Documento_completo.pdf?isAllowed=y&sequence=1#page=45" },
+        ],
+      },
+      {
+        name: "Sida y Abutilon", note: "géneros frecuentes entre las malezas",
+        oral: [
+          { species: "Sida spinosa", source: "https://www.sinavimo.gob.ar/taxonomia-malezas/malvaceae" },
+          { species: "Abutilon theophrasti", common: "hoja de terciopelo", source: "https://www.sinavimo.gob.ar/taxonomia-malezas/malvaceae" },
+        ],
+      },
     ],
     keywords: ["algodón", "hibisco", "calículo", "pelo estrellado", "columna estaminal", "mericarpo", "esquizocarpo"],
     source: { document: "Malvaceae 2026.pdf", pages: "2-9" },
@@ -389,7 +414,12 @@ export const secondExamEntries: StudyEntry[] = [
         leaves: "**Bifolioladas**. Si los dos folíolos están unidos, la hoja parece simple.",
         flowers: "**Estandarte interno** y **5 o 10 estambres libres**. Para distinguirlas de las cesalpinioideas con flores similares, contá los folíolos.",
         examples: [
-          { name: "Bauhinia sp.", note: "Pata de vaca" },
+          {
+            name: "Bauhinia sp.", note: "Pata de vaca",
+            oral: [
+              { species: "Bauhinia forficata", common: "pata de vaca", source: "https://www.argentina.gob.ar/sites/default/files/2024/07/atlas_fitopatologico_ipave_0.pdf#page=45" },
+            ],
+          },
           { name: "Cercis siliquastrum", note: "Árbol de Judea. Florece sobre troncos viejos (caulifloría)." },
         ],
       },
@@ -413,8 +443,18 @@ export const secondExamEntries: StudyEntry[] = [
           leaves: "**Biparipinnadas**, con dos órdenes de división y sin folíolo terminal.",
           flowers: "Pequeñas y **actinomorfas**, con cáliz gamosépalo y corola gamopétala. Suelen tener **numerosos estambres vistosos**. Se agrupan generalmente en **cabezuelas**.",
           examples: [
-            { name: "Neltuma spp.", note: "Algarrobos. Flores en racimos en lugar de cabezuelas." },
-            { name: "Acacia spp.", note: "Aromos" },
+            {
+              name: "Neltuma spp.", note: "Algarrobos. Flores en racimos en lugar de cabezuelas.",
+              oral: [
+                { species: "Neltuma alba", common: "algarrobo blanco", source: "https://sib.gob.ar/especies/neltuma-alba?area%5B%5D=APN-PD&tab=fuentes" },
+              ],
+            },
+            {
+              name: "Acacia spp.", note: "Aromos",
+              oral: [
+                { species: "Acacia dealbata", common: "aromo", source: "https://www.argentina.gob.ar/sites/default/files/2024/07/actualizacion_compendio_atlas_2024.pdf#page=4" },
+              ],
+            },
             { name: "Vachellia caven", note: "Espinillo" },
             { name: "Enterolobium contortisiliquum", note: "Timbó. Presenta un fruto indehiscente." },
           ],

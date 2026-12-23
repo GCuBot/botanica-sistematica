@@ -1,8 +1,14 @@
 "use client";
 
+import OralExamples from "./OralExamples";
+
+import PinaceaeComparison from './PinaceaeComparison';
+import { FamilyLinks, RegionalExamples } from "./StudyLinks";
+import { regionalSearchText } from "@/data/studyLinks";
 import Image from "next/image";
 import { BookOpenText, Map as MapIcon, Search } from "lucide-react";
 import { useMemo, useState } from "react";
+import { exampleText } from "@/data/studyLibrary";
 import type { CerealCycle, StudyEntry, StudyExample, StudyGroup } from "@/data/studyLibrary";
 import { usePersistentState } from "@/hooks/usePersistentState";
 
@@ -44,7 +50,7 @@ function groupText(group: StudyGroup): string {
     group.scientificName,
     group.leaves,
     group.flowers,
-    ...group.examples.flatMap(({ name, note }) => [name, note]),
+    ...group.examples.map(exampleText),
     group.subgroup && groupText(group.subgroup),
   ].join(" ");
 }
@@ -53,6 +59,7 @@ function searchableText(entry: StudyEntry) {
   return normalize([
     entry.title,
     entry.subtitle,
+    regionalSearchText(entry.title),
     entry.category,
     entry.keyDiagnostic,
     entry.lookFor,
@@ -67,7 +74,7 @@ function searchableText(entry: StudyEntry) {
     ]),
     ...entry.traits,
     ...entry.keywords,
-    ...entry.examples.flatMap((example) => [example.name, example.note, example.family]),
+    ...entry.examples.map(exampleText),
   ].join(" "));
 }
 
@@ -80,8 +87,10 @@ function Examples({ examples }: { examples: StudyExample[] }) {
             {example.reference
               ? <a className="underline" href={example.reference} target="_blank" rel="noopener noreferrer">{example.name} ↗</a>
               : example.name}
+            <OralExamples item={example} />
           </dt>
           <dd className="text-gray-600">{example.note}</dd>
+          {example.family && <dd className="mt-1"><FamilyLinks family={example.family} name={example.name} /></dd>}
         </div>
       ))}
     </dl>
@@ -89,8 +98,8 @@ function Examples({ examples }: { examples: StudyExample[] }) {
 }
 
 function GroupDetails({ group, parent, query }: { group: StudyGroup; parent?: string; query?: string }) {
-  const matchesExample = query && group.examples.some(({ name, note }) =>
-    normalize(`${name} ${note}`).includes(query)
+  const matchesExample = query && group.examples.some(example =>
+    normalize(exampleText(example)).includes(query)
   );
   const Heading = parent ? "h6" : "h5";
   return (
@@ -200,7 +209,7 @@ function CerealDetails({ cycles }: { cycles: CerealCycle[] }) {
   );
 }
 
-function EntryDetails({
+export function EntryDetails({
   entry,
   query,
   diagnosticLabel,
@@ -211,7 +220,7 @@ function EntryDetails({
   diagnosticLabel: string;
   examplesLabel: string;
 }) {
-  const expanded = entry.subfamilies || entry.cerealCycles;
+  const expanded = entry.subfamilies || entry.cerealCycles || entry.id === "pinaceae";
   return (
     <article className={`overflow-hidden border border-gray-200 bg-white${expanded ? " md:col-span-2" : ""}`}>
       <div
@@ -236,6 +245,8 @@ function EntryDetails({
           <span className="mr-1.5 text-xs font-bold uppercase text-gray-700">{diagnosticLabel}:</span>
           <span className={expanded ? undefined : "font-semibold"}><Highlighted text={entry.keyDiagnostic} /></span>
         </div>
+
+        {entry.id === "pinaceae" && <PinaceaeComparison />}
 
         <ul className="mt-5 grid gap-x-6 gap-y-3 text-sm text-gray-700 sm:grid-cols-2">
           {entry.traits.map((trait) => (
@@ -262,6 +273,8 @@ function EntryDetails({
             <Examples examples={entry.examples} />
           </div>
         )}
+
+        <RegionalExamples title={entry.title} />
 
         {entry.cerealCycles && <CerealDetails cycles={entry.cerealCycles} />}
 

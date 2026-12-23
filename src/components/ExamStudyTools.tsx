@@ -1,6 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { RegionalExamples } from "./StudyLinks";
+import { regionalSearchText } from "@/data/studyLinks";
 import { Search } from "lucide-react";
 import {
   botanicalGlossary,
@@ -113,7 +115,8 @@ export function QuickLookupMode() {
       .filter(
         (taxon) =>
           normalize(taxon.name).includes(normalizedQuery) ||
-          normalize(taxon.group).includes(normalizedQuery)
+          normalize(taxon.group).includes(normalizedQuery) ||
+          normalize(regionalSearchText(taxon.name)).includes(normalizedQuery)
       )
       .map((taxon) => ({ type: "taxon", taxon }));
 
@@ -204,6 +207,7 @@ export function QuickLookupMode() {
             </div>
           </div>
           <PlantExamples examples={selectedTaxon.examples} />
+          <RegionalExamples title={selectedTaxon.name} />
         </section>
       )}
     </div>

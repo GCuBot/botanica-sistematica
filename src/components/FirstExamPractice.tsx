@@ -1,5 +1,6 @@
 "use client";
 
+import { RegionalExamples } from "./StudyLinks";
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import {
@@ -161,6 +162,31 @@ function TextStudyCard({ card }: { card: StudyCard }) {
   );
 }
 
+export function FamilyCard({ taxon }: { taxon: typeof examTaxa[number] }) {
+  return (
+    <article className="overflow-hidden rounded-lg border border-gray-200 bg-white">
+      <div className="relative aspect-[3/2] bg-gray-100">
+        <Image src={taxon.image} alt={taxon.imageAlt} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+      </div>
+      <div className="p-5">
+        <p className="text-xs font-semibold uppercase text-emerald-700">{taxon.group}</p>
+        <h3 className="mt-1 text-xl font-bold text-gray-900">{taxon.name}</h3>
+        <KeyDiagnostic text={taxon.keyDiagnostic} />
+        <ul className="mt-3 space-y-2 text-sm text-gray-700">
+          {taxon.diagnosticTraits.map((trait) => <li key={trait}>• <GlossaryText text={trait} /></li>)}
+        </ul>
+        <div className="mt-4 border-t border-gray-200 pt-4 text-sm text-gray-700">
+          <p><strong>Que mirar:</strong> <GlossaryText text={taxon.lookFor} /></p>
+          <p className="mt-2"><strong>Ojo con:</strong> <GlossaryText text={taxon.confusion} /></p>
+          <p className="mt-2"><strong>Generos de referencia:</strong> {taxon.referenceGenera}</p>
+        </div>
+        <PlantExamples examples={taxon.examples} />
+        <RegionalExamples title={taxon.name} />
+      </div>
+    </article>
+  );
+}
+
 function ReviewMode() {
   const [sheetType, setSheetType] = usePersistentState<SheetType>(
     "botanica:first-exam-sheet",
@@ -192,25 +218,7 @@ function ReviewMode() {
 
       <div className="grid gap-5 md:grid-cols-2">
         {sheetType === "families" && examTaxa.map((taxon) => (
-            <article key={taxon.id} className="overflow-hidden rounded-lg border border-gray-200 bg-white">
-              <div className="relative aspect-[3/2] bg-gray-100">
-                <Image src={taxon.image} alt={taxon.imageAlt} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
-              </div>
-              <div className="p-5">
-                <p className="text-xs font-semibold uppercase text-emerald-700">{taxon.group}</p>
-                <h3 className="mt-1 text-xl font-bold text-gray-900">{taxon.name}</h3>
-                <KeyDiagnostic text={taxon.keyDiagnostic} />
-                <ul className="mt-3 space-y-2 text-sm text-gray-700">
-                  {taxon.diagnosticTraits.map((trait) => <li key={trait}>• <GlossaryText text={trait} /></li>)}
-                </ul>
-                <div className="mt-4 border-t border-gray-200 pt-4 text-sm text-gray-700">
-                  <p><strong>Que mirar:</strong> <GlossaryText text={taxon.lookFor} /></p>
-                  <p className="mt-2"><strong>Ojo con:</strong> <GlossaryText text={taxon.confusion} /></p>
-                  <p className="mt-2"><strong>Generos de referencia:</strong> {taxon.referenceGenera}</p>
-                </div>
-                <PlantExamples examples={taxon.examples} />
-              </div>
-            </article>
+          <FamilyCard key={taxon.id} taxon={taxon} />
           ))}
         {sheetType === "rosaceae" && rosaceaeStudyCards.map((card) => <TextStudyCard key={card.id} card={card} />)}
         {sheetType === "cereals" && cerealStudyCards.map((card) => <TextStudyCard key={card.id} card={card} />)}

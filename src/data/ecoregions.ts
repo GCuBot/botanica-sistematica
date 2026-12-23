@@ -52,9 +52,11 @@ export const ecoregionEntries: StudyEntry[] = [
       { name: "Neltuma kuntzei", note: "itín", family: "Fabaceae" },
       { name: "Geoffroea decorticans", note: "chañar", family: "Fabaceae" },
       { name: "Parkinsonia aculeata", note: "cina-cina", family: "Fabaceae" },
+      { name: "Celtis tala", note: "tala · diap. 15" },
+      { name: "Trithrinax campestris", note: "carandá de las sierras del Chaco occidental · diap. 24", family: "Arecaceae" },
     ],
     keywords: ["Chaco occidental", "xerófilo", "quebracho", "itín", "chañar", "estación seca"],
-    source: { document: sourceDocument, pages: "10-17" },
+    source: { document: sourceDocument, pages: "10-17 y 24" },
   },
   {
     id: "espinal",
@@ -78,6 +80,7 @@ export const ecoregionEntries: StudyEntry[] = [
       { name: "Neltuma alba", note: "algarrobo blanco", family: "Fabaceae" },
       { name: "Neltuma caldenia", note: "caldén", family: "Fabaceae" },
       { name: "Butia yatay", note: "palmera yatay", family: "Arecaceae" },
+      { name: "Trithrinax campestris", note: "carandá · diap. 24", family: "Arecaceae" },
     ],
     keywords: ["algarrobal", "caldenal", "ñandubay", "Entre Ríos", "La Pampa", "El Palmar"],
     source: { document: sourceDocument, pages: "18-24" },
@@ -99,7 +102,12 @@ export const ecoregionEntries: StudyEntry[] = [
     lookFor: "Paisaje árido de arbustos bajos y separados, con jarillas muy resinosas.",
     confusion: "La Estepa Patagónica comparte la aridez, pero es más fría, ventosa y presenta matorrales achaparrados y coirones.",
     examples: [
-      { name: "Neltuma spp.", note: "arbustos del Monte", family: "Fabaceae" },
+      {
+        name: "Neltuma spp.", note: "arbustos del Monte", family: "Fabaceae",
+        oral: [
+          { species: "Neltuma alpataco", common: "alpataco", source: "https://ambiente.lapampa.gob.ar/images/stories/Imagenes/Archivos/Guia_Plantas_de_LP.pdf#page=7" },
+        ],
+      },
       { name: "Larrea divaricata", note: "jarilla" },
       { name: "Larrea cuneifolia", note: "jarilla de hojas convergentes" },
       { name: "Vitis vinifera", note: "vid cultivada bajo riego" },
@@ -125,9 +133,27 @@ export const ecoregionEntries: StudyEntry[] = [
     lookFor: "Relieve llano, clima templado y matriz de pastizal o cultivos extensivos.",
     confusion: "Campos y Malezales también es un pastizal, pero subtropical, más húmedo y dominado por gramíneas C4.",
     examples: [
-      { name: "Nassella spp.", note: "flechillas", family: "Poaceae" },
-      { name: "Piptochaetium spp.", note: "flechillas", family: "Poaceae" },
+      {
+        name: "Nassella spp.", note: "flechillas", family: "Poaceae",
+        oral: [
+          { species: "Nassella neesiana", common: "flechilla", source: "https://sedici.unlp.edu.ar/bitstream/handle/10915/90665/Documento_completo.pdf-PDFA.pdf?isAllowed=y&sequence=1#page=35" },
+        ],
+      },
+      {
+        name: "Piptochaetium spp.", note: "flechillas", family: "Poaceae",
+        oral: [
+          { species: "Piptochaetium bicolor", common: "flechilla", source: "https://sedici.unlp.edu.ar/bitstream/handle/10915/90665/Documento_completo.pdf-PDFA.pdf?isAllowed=y&sequence=1#page=35" },
+        ],
+      },
       { name: "Schoenoplectus californicus", note: "junco de lagunas" },
+      {
+        name: "Triticum spp.", note: "trigo, cultivo extensivo", family: "Poaceae",
+        oral: [
+          { species: "Triticum aestivum", common: "trigo pan", source: "https://repositorio.inta.gob.ar/bitstream/handle/20.500.12123/14060/INTA_CRSantaFe_EEARafaela_Informacion_tecnica_Produccion_Vegetal_2022.pdf?isAllowed=y&sequence=1#page=5" },
+        ],
+      },
+      { name: "Zea mays", note: "maíz, cultivo extensivo", family: "Poaceae" },
+      { name: "Helianthus annuus", note: "girasol, cultivo extensivo", family: "Asteraceae" },
       { name: "Glycine max", note: "soja, cultivo extensivo", family: "Fabaceae" },
     ],
     keywords: ["pastizal", "flechilla", "llanura", "Buenos Aires", "agricultura", "ganadería", "soja", "trigo"],
@@ -152,11 +178,18 @@ export const ecoregionEntries: StudyEntry[] = [
     examples: [
       { name: "Cedrela angustifolia", note: "cedro de la selva de transición" },
       { name: "Blepharocalyx salicifolia", note: "horco molle", family: "Myrtaceae" },
+      { name: "Enterolobium contortisiliquum", note: "timbó de la selva de transición · diap. 41", family: "Fabaceae" },
+      { name: "Handroanthus impetiginosus", note: "lapacho · diap. 42", family: "Bignoniaceae" },
+      { name: "Jacaranda mimosifolia", note: "jacarandá · diap. 42", family: "Bignoniaceae" },
+      { name: "Chorisia insignis", note: "palo borracho blanco · diap. 42", family: "Malvaceae" },
+      { name: "Eugenia uniflora", note: "ñangapirí · diap. 42", family: "Myrtaceae" },
       { name: "Tipuana tipu", note: "tipa", family: "Fabaceae" },
+      { name: "Juglans australis", note: "nogal criollo del bosque montano · diap. 43" },
+      { name: "Acrocomia aculeata", note: "mbocayá en parte de las Yungas · diap. 51", family: "Arecaceae" },
       { name: "Podocarpus parlatorei", note: "pino del cerro del bosque montano", family: "Podocarpaceae" },
     ],
     keywords: ["selva tucumano-boliviana", "NOA", "neblina", "piso altitudinal", "bosque montano", "tipa", "horco molle"],
-    source: { document: sourceDocument, pages: "36-44" },
+    source: { document: sourceDocument, pages: "36-44 y 51" },
   },
   {
     id: "selva-paranaense",
@@ -177,7 +210,10 @@ export const ecoregionEntries: StudyEntry[] = [
     examples: [
       { name: "Aspidosperma polyneuron", note: "palo rosa" },
       { name: "Araucaria angustifolia", note: "pino Paraná", family: "Araucariaceae" },
+      { name: "Cedrela tubiflora", note: "cedro misionero · diap. 47" },
+      { name: "Cordia trichotoma", note: "peteribí · diap. 47" },
       { name: "Euterpe edulis", note: "palmito", family: "Arecaceae" },
+      { name: "Acrocomia aculeata", note: "mbocayá · diap. 51", family: "Arecaceae" },
       { name: "Syagrus romanzoffiana", note: "pindó", family: "Arecaceae" },
       { name: "Pinus elliottii", note: "forestal exótico cultivado", family: "Pinaceae" },
     ],
@@ -279,7 +315,10 @@ export const ecoregionEntries: StudyEntry[] = [
       { name: "Nothofagus pumilio", note: "lenga" },
       { name: "Nothofagus antarctica", note: "ñire" },
       { name: "Araucaria araucana", note: "pehuén", family: "Araucariaceae" },
-      { name: "Fitzroya cupressoides", note: "alerce", family: "Cupressaceae" },
+      { name: "Austrocedrus chilensis", note: "ciprés de la cordillera · diap. 63", family: "Cupressaceae" },
+      { name: "Fitzroya cupressoides", note: "alerce · diap. 63", family: "Cupressaceae" },
+      { name: "Embothrium coccineum", note: "notro · diap. 64" },
+      { name: "Luma apiculata", note: "arrayán · diap. 64", family: "Myrtaceae" },
     ],
     keywords: ["Patagonia", "Nothofagus", "coihue", "lenga", "ñire", "pehuén", "selva valdiviana"],
     source: { document: sourceDocument, pages: "59-64" },
@@ -302,8 +341,20 @@ export const ecoregionEntries: StudyEntry[] = [
     confusion: "Prepuna está a menor altura, es más cálida y conserva abundantes cactáceas y bromeliáceas.",
     examples: [
       { name: "Parastrephia quadrangularis", note: "tola", family: "Asteraceae" },
-      { name: "Distichlis sp.", note: "pelo de chancho en suelos salinos", family: "Poaceae" },
-      { name: "Poa, Festuca y Jarava", note: "gramíneas de altura", family: "Poaceae" },
+      {
+        name: "Distichlis sp.", note: "pelo de chancho en suelos salinos", family: "Poaceae",
+        oral: [
+          { species: "Distichlis humilis", source: "https://cb.naturalsciences.be/ants/pdf_free/PHYSIS-HabitatsSouthAmerica.pdf#page=35" },
+        ],
+      },
+      {
+        name: "Poa, Festuca y Jarava", note: "gramíneas de altura", family: "Poaceae",
+        oral: [
+          { species: "Poa boliviensis", source: "https://cifca.agr.una.py/documentos/wpcf7_drag-n-drop_uploads/documentos/Cabrera-Willink-Biogeografia-de-America-Latina-1973.pdf#page=96" },
+          { species: "Festuca chrysophylla", source: "https://www.vicam.org.ar/publi/10.pdf#page=6" },
+          { species: "Jarava ichu", common: "ichu", source: "https://www.vicam.org.ar/publi/10.pdf#page=6" },
+        ],
+      },
       { name: "Polylepis tomentella", note: "queñoa", family: "Rosaceae" },
     ],
     keywords: ["altiplano", "tolar", "queñoa", "3500 metros", "frío", "seco", "lluvia estival"],
@@ -326,11 +377,21 @@ export const ecoregionEntries: StudyEntry[] = [
     lookFor: "Quebradas secas con grandes cactus columnares y arbustos dispersos.",
     confusion: "Hacia la Puna disminuyen marcadamente las cactáceas y bromeliáceas; hacia el Chaco reaparecen árboles.",
     examples: [
-      { name: "Jarava sp.", note: "pastizales de las quebradas", family: "Poaceae" },
+      {
+        name: "Jarava sp.", note: "pastizales de las quebradas", family: "Poaceae",
+        oral: [
+          { species: "Jarava media", source: "https://www.infocampo.com.ar/wp-content/uploads/2018/06/399-3035-2-PB.pdf#page=6" },
+        ],
+      },
       { name: "Trichocereus atacamensis", note: "cardón" },
       { name: "Trichocereus terscheckii", note: "cactus columnar" },
       { name: "Bromeliaceae", note: "bromeliáceas terrestres" },
-      { name: "Prosopis/Neltuma", note: "arbustos y pequeños árboles en sectores bajos", family: "Fabaceae" },
+      {
+        name: "Prosopis/Neltuma", note: "arbustos y pequeños árboles en sectores bajos", family: "Fabaceae",
+        oral: [
+          { species: "Neltuma alba", common: "algarrobo blanco, antes Prosopis alba", source: "https://www.academia.edu/42843583/Tesis_de_Doctorado" },
+        ],
+      },
     ],
     keywords: ["quebrada", "cactus", "bromelia", "NOA", "ladera", "lluvia estival"],
     source: { document: sourceDocument, pages: "70-71" },
@@ -353,9 +414,26 @@ export const ecoregionEntries: StudyEntry[] = [
     confusion: "La Puna es una meseta algo más baja y presenta tolares y mayor continuidad de vegetación.",
     examples: [
       { name: "Festuca argentinensis", note: "gramínea altoandina", family: "Poaceae", reference: "https://buscador.floraargentina.edu.ar/species/details/21913" },
-      { name: "Jarava, Poa y Deyeuxia", note: "gramíneas C3 de altura", family: "Poaceae" },
-      { name: "Azorella spp.", note: "plantas en cojín", family: "Apiaceae" },
-      { name: "Adesmia spp.", note: "arbustos rastreros", family: "Fabaceae" },
+      {
+        name: "Jarava, Poa y Deyeuxia", note: "gramíneas C3 de altura", family: "Poaceae",
+        oral: [
+          { species: "Jarava ibarii", common: "hoy Pappostipa ibarii", source: "https://www.researchgate.net/publication/268448144_Ecorregion_Altos_Andes" },
+          { species: "Poa huecu", source: "https://www.researchgate.net/publication/268448144_Ecorregion_Altos_Andes" },
+          { species: "Deyeuxia velutina", source: "https://www.mendoza.gov.ar/wp-content/uploads/sites/94/2024/07/IF-2024-04705278-GDEMZA-MINERIA.pdf#page=39" },
+        ],
+      },
+      {
+        name: "Azorella spp.", note: "plantas en cojín", family: "Apiaceae",
+        oral: [
+          { species: "Azorella compacta", common: "yareta", source: "https://www.vicam.org.ar/camelidos.htm" },
+        ],
+      },
+      {
+        name: "Adesmia spp.", note: "arbustos rastreros", family: "Fabaceae",
+        oral: [
+          { species: "Adesmia subterranea", source: "https://www.researchgate.net/publication/268448144_Ecorregion_Altos_Andes" },
+        ],
+      },
     ],
     keywords: ["4000 metros", "alta montaña", "cojín", "roseta", "nieve", "Festuca", "Azorella"],
     source: { document: sourceDocument, pages: "72-73" },
@@ -378,7 +456,13 @@ export const ecoregionEntries: StudyEntry[] = [
     confusion: "Los Bosques Patagónicos se ubican hacia la cordillera húmeda y poseen cobertura arbórea continua.",
     examples: [
       { name: "Azorella prolifera", note: "neneo, arbusto en cojín", family: "Apiaceae" },
-      { name: "Festuca y Pappostipa", note: "coirones", family: "Poaceae" },
+      {
+        name: "Festuca y Pappostipa", note: "coirones", family: "Poaceae",
+        oral: [
+          { species: "Festuca pallescens", common: "coirón blanco", source: "https://www.argentina.gob.ar/sites/default/files/material_de_estudio_examen_guias_pn_monte_leon_2025.pdf#page=41" },
+          { species: "Pappostipa humilis", common: "coirón llama", source: "https://www.argentina.gob.ar/sites/default/files/material_de_estudio_examen_guias_pn_monte_leon_2025.pdf#page=41" },
+        ],
+      },
       { name: "Ovis aries", note: "ganadería ovina como actividad dominante" },
     ],
     keywords: ["Patagonia", "coirón", "neneo", "viento", "oveja", "sobrepastoreo", "meseta"],
@@ -401,7 +485,12 @@ export const ecoregionEntries: StudyEntry[] = [
     lookFor: "Turberas, pastos altos en matas y ausencia de bosques nativos.",
     confusion: "La Estepa Patagónica continental es más árida y posee matorrales xerófilos y coironales.",
     examples: [
-      { name: "Sphagnum spp.", note: "musgos formadores de turba" },
+      {
+        name: "Sphagnum spp.", note: "musgos formadores de turba",
+        oral: [
+          { species: "Sphagnum engelii", source: "https://science.mnhn.fr/institution/mnhn/collection/pc/item/pc0100106?listIndex=256" },
+        ],
+      },
       { name: "Poa flabellata", note: "pasto tussock", family: "Poaceae" },
     ],
     keywords: ["Malvinas", "turbera", "Sphagnum", "tussock", "Poa flabellata", "oceánico"],

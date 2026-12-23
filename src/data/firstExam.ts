@@ -405,7 +405,7 @@ export const rosaceaeStudyCards: StudyCard[] = [
   {
     id: "rosaceae-prunus",
     name: "Grupo Prunus",
-    scientificName: "Prunus spp.",
+    scientificName: "Prunus spp. (ej. Prunus persica)",
     group: "Rosaceae · Amigdaloideae",
     image: "/study/rosaceae-prunus.jpg",
     imageAlt: "Corte floral de Prunus mostrando un unico carpelo dentro del hipanto",
@@ -427,7 +427,7 @@ export const rosaceaeStudyCards: StudyCard[] = [
   {
     id: "rosaceae-spiraea",
     name: "Grupo Spiraea",
-    scientificName: "Spiraea spp.",
+    scientificName: "Spiraea spp. (ej. Spiraea japonica)",
     group: "Rosaceae · Amigdaloideae",
     image: "/study/rosaceae-spiraea.jpg",
     imageAlt: "Corte floral de Spiraea mostrando cinco carpelos libres",
@@ -449,7 +449,7 @@ export const rosaceaeStudyCards: StudyCard[] = [
   {
     id: "rosaceae-maleae",
     name: "Tribu Maleae",
-    scientificName: "Malus, Pyrus y Cydonia",
+    scientificName: "Malus, Pyrus y Cydonia (ej. Malus domestica, Pyrus communis y Cydonia oblonga)",
     group: "Rosaceae · Amigdaloideae",
     image: "/study/rosaceae-maleae.jpg",
     imageAlt: "Corte floral de Malus mostrando el hipanto soldado a cinco carpelos",
@@ -471,7 +471,7 @@ export const rosaceaeStudyCards: StudyCard[] = [
   {
     id: "rosaceae-rosa",
     name: "Grupo Rosa",
-    scientificName: "Rosa spp.",
+    scientificName: "Rosa spp. (ej. Rosa canina)",
     group: "Rosaceae · Rosoideae",
     image: "/study/rosaceae-rosa.jpg",
     imageAlt: "Corte floral de Rosa con numerosos carpelos dentro de un hipanto concavo",
@@ -493,7 +493,7 @@ export const rosaceaeStudyCards: StudyCard[] = [
   {
     id: "rosaceae-fragaria-rubus",
     name: "Grupo Fragaria / Rubus",
-    scientificName: "Fragaria spp. y Rubus spp.",
+    scientificName: "Fragaria spp. y Rubus spp. (ej. Fragaria vesca y Rubus idaeus)",
     group: "Rosaceae · Rosoideae",
     image: "/study/rosaceae-fragaria-rubus.jpg",
     imageAlt: "Corte floral de Fragaria con numerosos carpelos sobre un receptaculo convexo",
@@ -790,27 +790,27 @@ export const rosaceaeKeyNodes: Record<string, KeyNode> = {
 export const rosaceaeResults: Record<string, KeyResult> = {
   prunus: {
     title: "Grupo Prunus",
-    scientificName: "Prunus spp.",
+    scientificName: "Prunus spp. (ej. Prunus persica)",
     explanation: "Un carpelo libre, ovario medio, placentacion marginal y normalmente dos ovulos. El fruto es una drupa, como en duraznero, ciruelo, damasco, almendro y cerezo.",
   },
   spiraea: {
     title: "Grupo Spiraea",
-    scientificName: "Spiraea spp.",
+    scientificName: "Spiraea spp. (ej. Spiraea japonica)",
     explanation: "Cinco carpelos libres e independientes, con ovarios medios y placentacion marginal. Ejemplo de la clase: corona de novia.",
   },
   maleae: {
     title: "Tribu Maleae",
-    scientificName: "Malus, Pyrus y Cydonia",
+    scientificName: "Malus, Pyrus y Cydonia (ej. Malus domestica, Pyrus communis y Cydonia oblonga)",
     explanation: "Carpelos soldados y completamente envueltos por el hipanto, que determina un ovario infero con placentacion axilar. Producen pomos o frutos de pepita.",
   },
   rosa: {
     title: "Grupo Rosa",
-    scientificName: "Rosa spp.",
+    scientificName: "Rosa spp. (ej. Rosa canina)",
     explanation: "Numerosos carpelos libres, rodeados y encerrados por un hipanto concavo. Cada carpelo origina un aquenio.",
   },
   "fragaria-rubus": {
     title: "Grupo Fragaria / Rubus",
-    scientificName: "Fragaria spp. y Rubus spp.",
+    scientificName: "Fragaria spp. y Rubus spp. (ej. Fragaria vesca y Rubus idaeus)",
     explanation: "Numerosos carpelos libres dispuestos sobre un receptaculo convexo o globoso. En Fragaria el receptaculo se vuelve carnoso y porta los aquenios; Rubus forma un agregado de pequeñas drupas.",
   },
 };

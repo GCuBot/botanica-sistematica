@@ -1,4 +1,17 @@
+export interface OralExample {
+  species: string;
+  common?: string;
+  source: string;
+}
+
+export function exampleText(example: StudyExample) {
+  return [example.name, example.note, example.family,
+    ...(example.oral ?? []).flatMap(item => [item.species, item.common]),
+  ].join(" ");
+}
+
 export interface StudyExample {
+  oral?: OralExample[];
   family?: string;
   reference?: string;
   name: string;

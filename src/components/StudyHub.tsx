@@ -1,5 +1,6 @@
 "use client";
 
+import { StudyLinks } from "./StudyLinks";
 import dynamic from "next/dynamic";
 import { usePersistentState } from "@/hooks/usePersistentState";
 
@@ -26,6 +27,7 @@ export default function StudyHub() {
   );
 
   return (
+    <StudyLinks>
     <section className="min-w-0 max-w-full overflow-hidden">
       <div className="mb-7 overflow-x-auto border-b border-gray-300" role="tablist" aria-label="Material de estudio">
         <div className="flex min-w-max gap-1">
@@ -52,5 +54,6 @@ export default function StudyHub() {
         <EcoregionsStudy />
       )}
     </section>
+    </StudyLinks>
   );
 }

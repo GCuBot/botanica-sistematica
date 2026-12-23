@@ -1,5 +1,8 @@
 "use client";
 
+import OralExamples from "./OralExamples";
+
+import { FamilyLinks } from "./StudyLinks";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import VegetationProfile from "@/components/VegetationProfile";
@@ -60,17 +63,18 @@ function RegionCard({ entry, family }: { entry: StudyEntry; family: string }) {
                 {item.reference
                   ? <a className="underline decoration-dotted underline-offset-4" href={item.reference} target="_blank" rel="noopener noreferrer" title="Fuente complementaria">{item.name} ↗</a>
                   : item.name}
+                <OralExamples item={item} />
               </p>
               <p className="text-gray-600">{item.note}</p>
             </div>
-            <span className="rounded bg-emerald-50 px-2 py-1 text-xs font-bold text-emerald-900">{item.family}</span>
+            {item.family && <FamilyLinks family={item.family} name={item.name} />}
           </li>
         ))}
       </ul>
       {others.length > 0 && (
         <div className="mt-4 text-sm text-gray-700">
           <h4 className="font-bold text-gray-900">Otros ejemplos de la ficha</h4>
-          {others.map(item => <p className="mt-1" key={item.name}><i>{item.name}</i> · {item.note}</p>)}
+          {others.map(item => <p className="mt-1" key={item.name}><i>{item.name}</i><OralExamples item={item} /> · {item.note}</p>)}
         </div>
       )}
       <details className="mt-4 text-sm text-gray-700">
