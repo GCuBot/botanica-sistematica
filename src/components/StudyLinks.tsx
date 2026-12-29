@@ -1,5 +1,7 @@
 "use client";
 
+import { MyPlant } from "./StudyPlants";
+
 import OralExamples from "./OralExamples";
 
 import { createContext, useContext, useState, type ReactNode } from "react";
@@ -89,7 +91,7 @@ export function RegionalExamples({ title }: { title: string }) {
             <ul>
               {region.examples.map(item => (
                 <li className="mt-1" key={item.name}>
-                  <i className="font-medium text-gray-900">{item.name}</i><OralExamples item={item} /> · {item.note}
+                  <i className="font-medium text-gray-900">{item.name}</i><OralExamples item={item} /><MyPlant name={item.name} /> · {item.note}
                 </li>
               ))}
             </ul>

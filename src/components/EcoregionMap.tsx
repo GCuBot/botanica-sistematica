@@ -1,5 +1,7 @@
 "use client";
 
+import { MyPlant } from "./StudyPlants";
+
 import OralExamples from "./OralExamples";
 
 import { FamilyLinks } from "./StudyLinks";
@@ -63,7 +65,7 @@ function RegionCard({ entry, family }: { entry: StudyEntry; family: string }) {
                 {item.reference
                   ? <a className="underline decoration-dotted underline-offset-4" href={item.reference} target="_blank" rel="noopener noreferrer" title="Fuente complementaria">{item.name} ↗</a>
                   : item.name}
-                <OralExamples item={item} />
+                <OralExamples item={item} /><MyPlant name={item.name} />
               </p>
               <p className="text-gray-600">{item.note}</p>
             </div>
@@ -74,7 +76,7 @@ function RegionCard({ entry, family }: { entry: StudyEntry; family: string }) {
       {others.length > 0 && (
         <div className="mt-4 text-sm text-gray-700">
           <h4 className="font-bold text-gray-900">Otros ejemplos de la ficha</h4>
-          {others.map(item => <p className="mt-1" key={item.name}><i>{item.name}</i><OralExamples item={item} /> · {item.note}</p>)}
+          {others.map(item => <p className="mt-1" key={item.name}><i>{item.name}</i><OralExamples item={item} /><MyPlant name={item.name} /> · {item.note}</p>)}
         </div>
       )}
       <details className="mt-4 text-sm text-gray-700">

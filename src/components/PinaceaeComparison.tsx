@@ -1,3 +1,4 @@
+import { MyPlant } from "./StudyPlants";
 import Image from "next/image";
 import { useState } from "react";
 
@@ -138,6 +139,7 @@ export default function PinaceaeComparison() {
               <figcaption className="mt-2 text-sm text-gray-700">
                 <strong className="mb-1 block text-emerald-800">{zoom ? detail : label}</strong>
                 {note}
+                {real && <MyPlant name={photo.species} />}
                 {real && (
                   <span className="mt-2 block text-xs text-gray-500">
                     <a className="underline" href={"https://commons.wikimedia.org/wiki/File:" + photo.file}

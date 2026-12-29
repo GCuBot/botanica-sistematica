@@ -1,5 +1,7 @@
 "use client";
 
+import HeaderLinks from "@/components/HeaderLinks";
+
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { Session } from "@supabase/supabase-js";
@@ -64,9 +66,6 @@ const ALLOWED_DOMAIN = "@agro.uba.ar";
 const WORKSPACE_TABS: readonly WorkspaceTab[] = ["identifier", "records", "community", "glossary", "study", "first-exam"];
 const APP_THEMES: readonly AppTheme[] = ["light", "dark"];
 const THEME_STORAGE_KEY = "botanica:theme:v1";
-const GITHUB_URL = "https://github.com/GCuBot/botanica-sistematica";
-const MATECITO_URL = "https://matecito.co/botanicasis";
-const MATECITO_BUTTON_URL = "https://cdn.matecito.co/assets_v2/images/button_11.svg";
 const RECORDS_PAGE_SIZE = 25;
 const RecordsList = dynamic(() => import("@/components/RecordsList"), {
   loading: () => <p className="text-center text-gray-700">Cargando plantas...</p>,
@@ -493,38 +492,7 @@ export default function Home() {
               Facultad de Agronomía - UBA | Botánica Sistemática
             </p>
             {user && isAllowedEmail && (
-              <div className="mt-3 flex items-center justify-center gap-2">
-                <a
-                  href={MATECITO_URL}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                  aria-label="Convidame un Matecito"
-                  className="inline-flex opacity-90 transition hover:opacity-100"
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element -- External Matecito badge snippet. */}
-                  <img
-                    src={MATECITO_BUTTON_URL}
-                    alt="Convidame un Matecito"
-                    className="h-auto w-40"
-                  />
-                </a>
-                <a
-                  href={GITHUB_URL}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                  aria-label="Ver proyecto en GitHub"
-                  className={`inline-flex h-7 w-20 items-center justify-center gap-1 rounded-md px-2 text-[11px] font-semibold text-white shadow-sm transition ${isDarkTheme ? "bg-[#2A732F] hover:bg-[#2D7B31]" : "bg-[#418945] hover:bg-[#2E7D32]"}`}
-                >
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 98 96"
-                    className="h-3 w-3 fill-white"
-                  >
-                    <path d="M48.9 0C21.9 0 0 21.9 0 48.9c0 21.6 14 39.9 33.4 46.4 2.4.4 3.3-1.1 3.3-2.4v-8.5c-13.6 3-16.5-6.6-16.5-6.6-2.2-5.7-5.4-7.2-5.4-7.2-4.4-3 .3-3 .3-3 4.9.3 7.5 5 7.5 5 4.3 7.4 11.3 5.3 14.1 4 .4-3.1 1.7-5.3 3.1-6.5-10.9-1.2-22.3-5.4-22.3-24.2 0-5.3 1.9-9.7 5-13.1-.5-1.2-2.2-6.2.5-12.9 0 0 4.1-1.3 13.4 5a46.3 46.3 0 0 1 24.4 0c9.3-6.3 13.4-5 13.4-5 2.7 6.7 1 11.7.5 12.9 3.1 3.4 5 7.8 5 13.1 0 18.8-11.5 23-22.4 24.2 1.7 1.5 3.3 4.5 3.3 9.1v13.6c0 1.3.9 2.8 3.4 2.3 19.3-6.5 33.3-24.8 33.3-46.4C97.8 21.9 75.9 0 48.9 0Z" />
-                  </svg>
-                  GitHub
-                </a>
-              </div>
+              <HeaderLinks dark={isDarkTheme} />
             )}
           </div>
 
@@ -618,7 +586,7 @@ export default function Home() {
             {workspaceTab === "glossary" ? (
               <Glossary />
             ) : workspaceTab === "study" || workspaceTab === "first-exam" ? (
-              <StudyHub />
+              <StudyHub key={user.id} userId={user.id} completeRecords={hasAllRecords ? records : null} />
             ) : workspaceTab === "community" ? (
               <div className="mx-auto max-w-4xl">
                 <CommunityProfiles

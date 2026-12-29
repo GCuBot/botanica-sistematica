@@ -2,6 +2,7 @@
 
 import { RegionalExamples } from "./StudyLinks";
 import Image from "next/image";
+import { OtherPlants } from "./StudyPlants";
 import { useMemo, useState } from "react";
 import {
   GlossaryText,
@@ -182,6 +183,7 @@ export function FamilyCard({ taxon }: { taxon: typeof examTaxa[number] }) {
         </div>
         <PlantExamples examples={taxon.examples} />
         <RegionalExamples title={taxon.name} />
+        <OtherPlants title={taxon.name} examples={taxon.examples} />
       </div>
     </article>
   );

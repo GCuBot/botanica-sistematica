@@ -1,5 +1,7 @@
 "use client";
 
+import { MyPlant, OtherPlants } from "./StudyPlants";
+
 import { useMemo, useState } from "react";
 import { RegionalExamples } from "./StudyLinks";
 import { regionalSearchText } from "@/data/studyLinks";
@@ -22,6 +24,7 @@ export function PlantExamples({ examples }: { examples: PlantExample[] }) {
           <li key={example.scientificName}>
             <span className="italic text-gray-900">{example.scientificName}</span>
             {" · "}{example.commonName}
+            <MyPlant name={example.scientificName} />
           </li>
         ))}
       </ul>
@@ -208,6 +211,7 @@ export function QuickLookupMode() {
           </div>
           <PlantExamples examples={selectedTaxon.examples} />
           <RegionalExamples title={selectedTaxon.name} />
+          <OtherPlants title={selectedTaxon.name} examples={selectedTaxon.examples} />
         </section>
       )}
     </div>

@@ -1,3 +1,4 @@
+import { MyPlant } from "./StudyPlants";
 import type { StudyExample } from "@/data/studyLibrary";
 
 export default function OralExamples({ item }: { item: StudyExample }) {
@@ -14,6 +15,7 @@ export default function OralExamples({ item }: { item: StudyExample }) {
             {species}
           </a>
           {common && " · " + common}
+          <MyPlant name={species} />
         </span>
       ))}
       {")"}

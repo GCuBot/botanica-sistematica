@@ -36,7 +36,10 @@ export default function PlantRecordDetails({
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+      }
     };
     window.addEventListener("keydown", handleKeyDown);
 
@@ -78,6 +81,13 @@ export default function PlantRecordDetails({
         </header>
 
         <div className="space-y-3 p-3">
+          {record.photo_url && (
+            <a href={record.photo_url} target="_blank" rel="noopener noreferrer" className="block">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={record.photo_url} alt={"Foto de la planta N.º " + record.plant_number}
+                className="max-h-64 w-full rounded-md bg-gray-100 object-contain" />
+            </a>
+          )}
           <section aria-labelledby="plant-taxonomy-title">
             <h3 id="plant-taxonomy-title" className="text-xs font-bold uppercase text-gray-600">
               Identificación

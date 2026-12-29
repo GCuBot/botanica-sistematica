@@ -1,5 +1,6 @@
 "use client";
 
+import { StudyPlants, type StudyPlantProps } from "./StudyPlants";
 import { StudyLinks } from "./StudyLinks";
 import dynamic from "next/dynamic";
 import { usePersistentState } from "@/hooks/usePersistentState";
@@ -19,7 +20,7 @@ const sections: Array<{ id: StudySection; label: string }> = [
   { id: "ecoregions", label: "Ecorregiones" },
 ];
 
-export default function StudyHub() {
+export default function StudyHub(props: StudyPlantProps) {
   const [section, setSection] = usePersistentState<StudySection>(
     "botanica:study-section",
     "first",
@@ -27,33 +28,35 @@ export default function StudyHub() {
   );
 
   return (
-    <StudyLinks>
-    <section className="min-w-0 max-w-full overflow-hidden">
-      <div className="mb-7 overflow-x-auto border-b border-gray-300" role="tablist" aria-label="Material de estudio">
-        <div className="flex min-w-max gap-1">
-          {sections.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              aria-selected={section === item.id}
-              onClick={() => setSection(item.id)}
-              className={`border-b-2 px-4 py-3 text-sm font-semibold ${section === item.id ? "border-green-700 text-green-800" : "border-transparent text-gray-600 hover:border-gray-300 hover:text-gray-900"}`}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
-      </div>
+    <StudyPlants {...props}>
+      <StudyLinks>
+        <section className="min-w-0 max-w-full overflow-hidden">
+          <div className="mb-7 overflow-x-auto border-b border-gray-300" role="tablist" aria-label="Material de estudio">
+            <div className="flex min-w-max gap-1">
+              {sections.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={section === item.id}
+                  onClick={() => setSection(item.id)}
+                  className={`border-b-2 px-4 py-3 text-sm font-semibold ${section === item.id ? "border-green-700 text-green-800" : "border-transparent text-gray-600 hover:border-gray-300 hover:text-gray-900"}`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          </div>
 
-      {section === "first" ? (
-        <FirstExamPractice />
-      ) : section === "second" ? (
-        <SecondExamStudy />
-      ) : (
-        <EcoregionsStudy />
-      )}
-    </section>
-    </StudyLinks>
+          {section === "first" ? (
+            <FirstExamPractice />
+          ) : section === "second" ? (
+            <SecondExamStudy />
+          ) : (
+            <EcoregionsStudy />
+          )}
+        </section>
+      </StudyLinks>
+    </StudyPlants>
   );
 }

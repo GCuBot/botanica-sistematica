@@ -1,5 +1,7 @@
 "use client";
 
+import { MyPlant, OtherPlants } from "./StudyPlants";
+
 import OralExamples from "./OralExamples";
 
 import PinaceaeComparison from './PinaceaeComparison';
@@ -88,6 +90,7 @@ function Examples({ examples }: { examples: StudyExample[] }) {
               ? <a className="underline" href={example.reference} target="_blank" rel="noopener noreferrer">{example.name} ↗</a>
               : example.name}
             <OralExamples item={example} />
+            <MyPlant name={example.name} />
           </dt>
           <dd className="text-gray-600">{example.note}</dd>
           {example.family && <dd className="mt-1"><FamilyLinks family={example.family} name={example.name} /></dd>}
@@ -170,6 +173,7 @@ function CerealDetails({ cycles }: { cycles: CerealCycle[] }) {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h6 className="text-lg font-bold text-gray-900">
                   {item.common} <i className="ml-1 text-base font-normal text-gray-700">{item.name}</i>
+                  <MyPlant name={item.name} />
                 </h6>
                 <span className="rounded bg-gray-100 px-2 py-1 text-sm font-semibold text-gray-800">
                   {item.subfamily} · {item.metabolism}
@@ -290,6 +294,7 @@ export function EntryDetails({
           </section>
         )}
 
+        <OtherPlants title={entry.title} entry={entry} />
         <p className="mt-6 border-t border-gray-200 pt-4 text-xs text-gray-500">
           Fuente: {entry.source.document} · diapositivas {entry.source.pages}
         </p>
