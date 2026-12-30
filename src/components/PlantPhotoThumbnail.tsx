@@ -1,5 +1,8 @@
 "use client";
 
+import { usePhotoUrl } from "@/lib/privatePhotos";
+import { isR2Photo } from "@/lib/photoPath";
+import { useState } from "react";
 import { Image as ImageIcon } from "lucide-react";
 import { getPhotoThumbnailUrl } from "@/lib/supabaseOperations";
 
@@ -12,7 +15,9 @@ export default function PlantPhotoThumbnail({
   photoUrl,
   plantNumber,
 }: PlantPhotoThumbnailProps) {
-  if (!photoUrl) {
+  const [failedThumbnail, setFailedThumbnail] = useState<string>();
+  const imageUrl = usePhotoUrl(photoUrl, failedThumbnail !== photoUrl);
+  if (!photoUrl || !imageUrl) {
     return (
       <span className="flex h-14 w-14 items-center justify-center rounded-md bg-gray-100 text-gray-400">
         <ImageIcon aria-hidden="true" size={20} />
@@ -25,12 +30,14 @@ export default function PlantPhotoThumbnail({
       {/* Arbitrary public Supabase URLs cannot be declared statically for next/image. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={getPhotoThumbnailUrl(photoUrl) || photoUrl}
+        src={isR2Photo(photoUrl) ? imageUrl : getPhotoThumbnailUrl(photoUrl) || photoUrl}
         alt={`Miniatura de la planta N° ${plantNumber}`}
         loading="lazy"
         decoding="async"
         onError={(event) => {
-          if (event.currentTarget.src !== photoUrl) {
+          if (isR2Photo(photoUrl)) {
+            setFailedThumbnail(photoUrl);
+          } else if (event.currentTarget.src !== photoUrl) {
             event.currentTarget.src = photoUrl;
           }
         }}

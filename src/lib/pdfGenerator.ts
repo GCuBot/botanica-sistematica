@@ -1,3 +1,5 @@
+import { readPhotos } from "./privatePhotos";
+import { isR2Photo } from "./photoPath";
 import jsPDF from "jspdf";
 import { formatScientificName } from "@/lib/scientificNames";
 import { Especie, PhotoRecord, PlantFormData } from "@/types";
@@ -213,10 +215,13 @@ export async function generatePhotoCatalogPDF(records: PhotoCatalogRecord[]) {
   let included = 0;
   let failed = 0;
 
+  const urls = await readPhotos(records.map(record => record.photoUrl));
   for (const record of records) {
     let imageData: string;
     try {
-      imageData = await loadCatalogImage(record.photoUrl);
+      const url = isR2Photo(record.photoUrl) ? urls[record.photoUrl] : record.photoUrl;
+      if (!url) throw new Error("Foto no disponible");
+      imageData = await loadCatalogImage(url);
     } catch (error) {
       console.error(`No se pudo incluir la planta N° ${record.plantNumber}:`, error);
       failed += 1;

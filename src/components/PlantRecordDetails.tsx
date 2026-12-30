@@ -1,5 +1,6 @@
 "use client";
 
+import { usePhotoUrl } from "@/lib/privatePhotos";
 import { ChevronDown, ChevronRight, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import ScientificName from "@/components/ScientificName";
@@ -22,6 +23,7 @@ export default function PlantRecordDetails({
   record,
   onClose,
 }: PlantRecordDetailsProps) {
+  const imageUrl = usePhotoUrl(record.photo_url);
   const especie = especiesData[record.especie_id];
   const route = routesBySpeciesId.get(record.especie_id);
   const [isManualOpen, setIsManualOpen] = useState(false);
@@ -81,10 +83,11 @@ export default function PlantRecordDetails({
         </header>
 
         <div className="space-y-3 p-3">
-          {record.photo_url && (
+          {record.photo_url && imageUrl === null && <p>Foto no disponible.</p>}
+          {record.photo_url && imageUrl && (
             <a href={record.photo_url} target="_blank" rel="noopener noreferrer" className="block">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={record.photo_url} alt={"Foto de la planta N.º " + record.plant_number}
+              <img src={imageUrl || undefined} alt={"Foto de la planta N.º " + record.plant_number}
                 className="max-h-64 w-full rounded-md bg-gray-100 object-contain" />
             </a>
           )}

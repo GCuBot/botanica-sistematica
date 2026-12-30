@@ -1,3 +1,4 @@
+import { isR2Photo } from "./photoPath";
 import { formatCommonName } from "@/lib/commonNames";
 import { Especie, PhotoRecord } from "@/types";
 
@@ -52,7 +53,7 @@ export function buildPlantsCsv(
         record.lugar,
         record.observaciones || "",
         record.is_confirmed ? "Sí" : "No",
-        record.photo_url || "",
+        isR2Photo(record.photo_url) ? window.location.origin + record.photo_url : record.photo_url || "",
         record.created_at,
       ].map(escapeCsvCell).join(";");
     });

@@ -1,3 +1,5 @@
+import { isR2Photo } from "./photoPath";
+import { removePrivatePhoto, uploadPrivatePhoto } from "./privatePhotos";
 import { PhotoRecord, PlantFormData, UserProfile } from "@/types";
 import { supabase } from "./supabase";
 
@@ -74,6 +76,7 @@ async function getNextPlantNumber(userId: string) {
 }
 
 async function uploadPhoto(file: File, userId: string) {
+  if (process.env.NEXT_PUBLIC_USE_R2 === "true") return uploadPrivatePhoto(file, userId);
   const optimizedFile = await optimizePhoto(file);
   const fileName = `${Date.now()}-${sanitizeFileName(optimizedFile.name)}`;
   const path = `${userId}/${fileName}`;
@@ -85,7 +88,7 @@ async function uploadPhoto(file: File, userId: string) {
   if (error) throw new Error(`Error subiendo foto: ${error.message}`);
 
   const { data } = supabase.storage.from("plant-photos").getPublicUrl(path);
-  return { path, publicUrl: data.publicUrl };
+  return data.publicUrl;
 }
 
 function getPhotoPath(photoUrl: string | null) {
@@ -119,6 +122,7 @@ export function getPhotoThumbnailUrl(photoUrl: string | null) {
 }
 
 async function removeStoredPhoto(photoUrl: string | null) {
+  if (photoUrl && isR2Photo(photoUrl)) return removePrivatePhoto(photoUrl);
   const path = getPhotoPath(photoUrl);
   if (!path) return;
 
@@ -132,16 +136,16 @@ export async function savePhotoRecord(
   userId: string
 ): Promise<{ id: string; plantNumber: number }> {
   let photoUrl: string | null = null;
-  let uploadedPath: string | null = null;
 
   if (formData.foto) {
-    const uploaded = await uploadPhoto(formData.foto, userId);
-    uploadedPath = uploaded.path;
-    photoUrl = uploaded.publicUrl;
+    photoUrl = await uploadPhoto(formData.foto, userId);
   }
 
   for (let attempt = 0; attempt < 3; attempt += 1) {
-    const plantNumber = await getNextPlantNumber(userId);
+    const plantNumber = await getNextPlantNumber(userId).catch(async error => {
+      await removeStoredPhoto(photoUrl);
+      throw error;
+    });
     const { data, error } = await supabase
       .from("photo_records")
       .insert([
@@ -162,12 +166,12 @@ export async function savePhotoRecord(
 
     if (!error && data) return { id: data.id, plantNumber };
     if (error?.code !== "23505") {
-      if (uploadedPath) await supabase.storage.from("plant-photos").remove([uploadedPath]);
+      await removeStoredPhoto(photoUrl);
       throw new Error(`Error guardando en base de datos: ${error?.message || "Error desconocido"}`);
     }
   }
 
-  if (uploadedPath) await supabase.storage.from("plant-photos").remove([uploadedPath]);
+  await removeStoredPhoto(photoUrl);
   throw new Error("No se pudo reservar un numero de planta. Intente nuevamente.");
 }
 
@@ -176,15 +180,12 @@ export async function updatePhotoRecord(
   formData: PlantFormData
 ): Promise<void> {
   let newPhotoUrl: string | null | undefined;
-  let uploadedPath: string | null = null;
 
   if (formData.foto) {
     if (!record.user_id) {
       throw new Error("No se puede actualizar la foto de un registro sin usuario.");
     }
-    const uploaded = await uploadPhoto(formData.foto, record.user_id);
-    uploadedPath = uploaded.path;
-    newPhotoUrl = uploaded.publicUrl;
+    newPhotoUrl = await uploadPhoto(formData.foto, record.user_id);
   } else if (formData.removeExistingPhoto) {
     newPhotoUrl = null;
   }
@@ -206,7 +207,7 @@ export async function updatePhotoRecord(
     .single();
 
   if (error || !data) {
-    if (uploadedPath) await supabase.storage.from("plant-photos").remove([uploadedPath]);
+    if (newPhotoUrl) await removeStoredPhoto(newPhotoUrl);
     throw new Error(`No se pudo actualizar el registro: ${error?.message || "Registro no encontrado"}`);
   }
 
