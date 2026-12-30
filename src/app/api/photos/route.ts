@@ -37,20 +37,6 @@ export async function POST(request: Request) {
   const variants = [".webp", ".thumb.webp"];
 
   try {
-    if (body.action === "stage") {
-      if (process.env.NODE_ENV !== "development" || process.env.NEXT_PUBLIC_USE_R2 !== "true") return fail(403);
-      const { data, error } = await db.from("photo_records").select("photo_url")
-        .eq("user_id", user.id).eq("id", body.id).eq("plant_number", body.number).single();
-      if (error || !data?.photo_url || isR2Photo(data.photo_url)) return fail(409);
-      const { stagePhoto, StageError } = await import("./stage");
-      try {
-        return Response.json(await stagePhoto(client, base, user.id, data.photo_url));
-      } catch (cause) {
-        const message = cause instanceof StageError ? cause.message : "Se interrumpió el procesamiento o la transferencia a R2.";
-        return Response.json({ message }, { status: 502 });
-      }
-    }
-
     if (body.action === "upload") {
       if (process.env.NEXT_PUBLIC_USE_R2 !== "true") return fail(403);
       if (body.owner !== user.id || !validSize(body.size, 500000) || !validSize(body.thumb, 50000)) {
