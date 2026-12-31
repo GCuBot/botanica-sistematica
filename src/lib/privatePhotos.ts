@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { supabase } from "./supabase";
+import type { PhotoUsage } from "./photoLimits";
 import { isR2Photo } from "./photoPath";
 
-async function requestPhotos<T>(body: object): Promise<T> {
+export async function requestPhotos<T>(body: object): Promise<T> {
   const { data: { session } } = await supabase.auth.getSession();
   if (!session) throw new Error("Iniciá sesión para acceder a las fotos.");
   const response = await fetch("/api/photos", {
@@ -10,8 +11,16 @@ async function requestPhotos<T>(body: object): Promise<T> {
     headers: { Authorization: "Bearer " + session.access_token, "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
+  if (response.status === 429) {
+    const { message } = await response.json();
+    throw new Error(message || "Límite de fotos alcanzado.");
+  }
   if (!response.ok) throw new Error("No se pudo acceder a las fotos (" + response.status + ").");
   return response.json();
+}
+
+export function getPhotoUsage() {
+  return requestPhotos<PhotoUsage>({ action: "usage" });
 }
 
 export async function removePrivatePhoto(path: string) {
@@ -44,7 +53,7 @@ async function encode(source: ImageBitmap, thumbnail: boolean) {
   throw new Error("La foto es demasiado grande. Probá con una de menor resolución.");
 }
 
-export async function uploadPrivatePhoto(file: File, owner: string) {
+export async function uploadPrivatePhoto(file: File, owner: string, replace?: string) {
   const image = await createImageBitmap(file);
   let full: Blob, small: Blob;
   try {
@@ -54,7 +63,7 @@ export async function uploadPrivatePhoto(file: File, owner: string) {
     image.close();
   }
   const { path, urls } = await requestPhotos<{ path: string; urls: string[] }>({
-    action: "upload", owner, size: full.size, thumb: small.size,
+    action: "upload", owner, replace, size: full.size, thumb: small.size,
   });
   const results = await Promise.allSettled([full, small].map((body, i) =>
     fetch(urls[i], { method: "PUT", headers: { "Content-Type": body.type }, body })

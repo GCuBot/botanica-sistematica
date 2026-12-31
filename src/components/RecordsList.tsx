@@ -10,6 +10,7 @@ import {
   Tags,
   Trash2,
 } from "lucide-react";
+import PhotoUsagePanel from "./PhotoUsagePanel";
 import PlantRecordDetails from "@/components/PlantRecordDetails";
 import PlantPhotoThumbnail from "@/components/PlantPhotoThumbnail";
 import ScientificName from "@/components/ScientificName";
@@ -18,6 +19,7 @@ import { especiesData } from "@/data/clados";
 import { PhotoRecord } from "@/types";
 
 interface RecordsListProps {
+  tutorial?: boolean;
   records: PhotoRecord[];
   totalRecords: number;
   hasAllRecords: boolean;
@@ -96,6 +98,7 @@ function filterPhotoRecords(
 }
 
 export default function RecordsList({
+  tutorial,
   records,
   totalRecords,
   hasAllRecords,
@@ -275,6 +278,7 @@ export default function RecordsList({
 
   const handleDelete = async (record: PhotoRecord) => {
     const confirmed = window.confirm(
+      tutorial ? "¿Eliminar la planta de práctica? Tu herbario real queda intacto." :
       `¿Eliminar definitivamente la planta N° ${record.plant_number}? Los otros registros conservarán su número.`
     );
     if (!confirmed) return;
@@ -310,9 +314,11 @@ export default function RecordsList({
       <div className="mb-3 flex items-center justify-between gap-4">
         <h2 className="text-xl font-bold text-gray-800">Mis plantas</h2>
         <span className="text-sm text-gray-700">
-          {totalRecords} registros
+          {tutorial ? "Solo muestra de práctica" : totalRecords + " registros"}
         </span>
       </div>
+
+      {!tutorial && process.env.NEXT_PUBLIC_USE_R2 === "true" && <PhotoUsagePanel total={totalRecords} />}
 
       {isLoading && records.length === 0 && (
         <p className="text-gray-700">Cargando registros...</p>
@@ -575,6 +581,7 @@ export default function RecordsList({
                     onClick={() => void handleDelete(record)}
                     disabled={isDeleting}
                     aria-label={`Eliminar planta N° ${record.plant_number}`}
+                    data-guide-choice={tutorial}
                     title="Eliminar"
                     className="inline-flex h-8 w-8 items-center justify-center rounded-md text-red-700 hover:bg-red-50 disabled:text-gray-300"
                   >

@@ -75,8 +75,8 @@ async function getNextPlantNumber(userId: string) {
   return nextNumber;
 }
 
-async function uploadPhoto(file: File, userId: string) {
-  if (process.env.NEXT_PUBLIC_USE_R2 === "true") return uploadPrivatePhoto(file, userId);
+async function uploadPhoto(file: File, userId: string, replace?: string) {
+  if (process.env.NEXT_PUBLIC_USE_R2 === "true") return uploadPrivatePhoto(file, userId, replace);
   const optimizedFile = await optimizePhoto(file);
   const fileName = `${Date.now()}-${sanitizeFileName(optimizedFile.name)}`;
   const path = `${userId}/${fileName}`;
@@ -185,7 +185,8 @@ export async function updatePhotoRecord(
     if (!record.user_id) {
       throw new Error("No se puede actualizar la foto de un registro sin usuario.");
     }
-    newPhotoUrl = await uploadPhoto(formData.foto, record.user_id);
+    newPhotoUrl = await uploadPhoto(formData.foto, record.user_id,
+      record.photo_url && isR2Photo(record.photo_url) ? record.photo_url : undefined);
   } else if (formData.removeExistingPhoto) {
     newPhotoUrl = null;
   }

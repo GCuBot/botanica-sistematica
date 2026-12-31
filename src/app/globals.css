@@ -214,3 +214,10 @@ textarea::placeholder {
 .theme-dark [class~="shadow-sm"] {
   box-shadow: 0 14px 35px rgba(0, 0, 0, 0.3) !important;
 }
+
+/* La guía señala los controles de la interfaz habitual. */
+button[data-guide-choice="true"] {
+  outline: 3px solid #10b981;
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}

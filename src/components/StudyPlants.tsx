@@ -80,6 +80,13 @@ export function StudyPlants({ userId, completeRecords, children }: StudyPlantPro
   );
 }
 
+export function useStudySpecies() {
+  const plants = useContext(Plants);
+  return useMemo(() => Array.from(plants?.bySpecies.values() ?? [], records =>
+    especiesData[records[0].especie_id]
+  ), [plants]);
+}
+
 export function MyPlant({ name }: { name: string }) {
   const plants = useContext(Plants);
   const matches = plants?.bySpecies.get(speciesKey(name));

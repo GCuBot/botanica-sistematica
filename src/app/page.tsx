@@ -1,5 +1,7 @@
 "use client";
 
+import HerbariumGuide, { guideTarget, type GuideStep } from "@/components/HerbariumGuide";
+import HerbariumVisit from "@/components/HerbariumVisit";
 import HeaderLinks from "@/components/HeaderLinks";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -75,12 +77,18 @@ const StudyHub = dynamic(() => import("@/components/StudyHub"), {
 });
 
 export default function Home() {
+  const [guide, setGuide] = useState<GuideStep | null>(null);
+  const target = guideTarget(guide);
+  const guideTab = guide === "community" || guide === "done" ? "community"
+    : guide === "records" || guide === "edit" || guide === "deleted" ? "records"
+    : guide === "start" ? null : "identifier";
   const [pageState, setPageState] = useState<PageState>("quiz");
   const [workspaceTab, setWorkspaceTab] = usePersistentState<WorkspaceTab>(
     "botanica:last-workspace-tab",
     "identifier",
     WORKSPACE_TABS
   );
+  const visibleTab = guide ? guideTab : workspaceTab;
   const [appTheme, setAppTheme] = usePersistentState<AppTheme>(
     THEME_STORAGE_KEY,
     "light",
@@ -293,6 +301,7 @@ export default function Home() {
     } = supabase.auth.onAuthStateChange((_event, currentSession) => {
       const nextUserId = currentSession?.user.id || null;
       if (activeUserIdRef.current !== nextUserId) {
+        setGuide(null);
         setRecords([]);
         setTotalRecords(0);
         setHasAllRecords(false);
@@ -464,6 +473,10 @@ export default function Home() {
   };
 
   const handleWorkspaceTabChange = (tab: WorkspaceTab) => {
+    if (guide) {
+      if (target && tab === target) setGuide(target);
+      return;
+    }
     if (tab !== "records" && pageState === "edit") {
       setEditingRecord(null);
       setPageState("quiz");
@@ -492,7 +505,16 @@ export default function Home() {
               Facultad de Agronomía - UBA | Botánica Sistemática
             </p>
             {user && isAllowedEmail && (
-              <HeaderLinks dark={isDarkTheme} />
+              <>
+                <HeaderLinks dark={isDarkTheme} />
+                {!guide && (
+                  <button type="button" onClick={() => { setIsMobileMenuOpen(false); setGuide("start"); }}
+                    className="mt-3 inline-flex items-center gap-2 rounded-full border border-emerald-600 bg-white px-4 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50">
+                    <BookOpen size={16} /> Tutorial del herbario
+                  </button>
+                )}
+                <HerbariumVisit key={user.id} />
+              </>
             )}
           </div>
 
@@ -552,37 +574,47 @@ export default function Home() {
           <>
             <nav className="mb-7 hidden border-b border-gray-300 lg:flex" aria-label="Secciones principales">
               <button
+                data-guide-choice={target === "identifier"}
+                disabled={!!guide && target !== "identifier"}
                 onClick={() => handleWorkspaceTabChange("identifier")}
-                className={`shrink-0 border-b-2 px-5 py-3 font-semibold ${workspaceTab === "identifier" ? "border-green-700 text-green-800" : "border-transparent text-gray-600 hover:text-gray-900"}`}
+                className={`shrink-0 border-b-2 px-5 py-3 font-semibold ${visibleTab === "identifier" ? "border-green-700 text-green-800" : "border-transparent text-gray-600 hover:text-gray-900"}`}
               >
                 Identificador
               </button>
               <button
+                data-guide-choice={target === "records"}
+                disabled={!!guide && target !== "records"}
                 onClick={() => handleWorkspaceTabChange("records")}
-                className={`shrink-0 border-b-2 px-5 py-3 font-semibold ${workspaceTab === "records" ? "border-green-700 text-green-800" : "border-transparent text-gray-600 hover:text-gray-900"}`}
+                className={`shrink-0 border-b-2 px-5 py-3 font-semibold ${visibleTab === "records" ? "border-green-700 text-green-800" : "border-transparent text-gray-600 hover:text-gray-900"}`}
               >
                 Mis plantas
               </button>
               <button
+                data-guide-choice={target === "community"}
+                disabled={!!guide && target !== "community"}
                 onClick={() => handleWorkspaceTabChange("community")}
-                className={`shrink-0 border-b-2 px-5 py-3 font-semibold ${workspaceTab === "community" ? "border-green-700 text-green-800" : "border-transparent text-gray-600 hover:text-gray-900"}`}
+                className={`shrink-0 border-b-2 px-5 py-3 font-semibold ${visibleTab === "community" ? "border-green-700 text-green-800" : "border-transparent text-gray-600 hover:text-gray-900"}`}
               >
                 Comunidad
               </button>
               <button
+                disabled={!!guide}
                 onClick={() => handleWorkspaceTabChange("glossary")}
-                className={`shrink-0 border-b-2 px-5 py-3 font-semibold ${workspaceTab === "glossary" ? "border-green-700 text-green-800" : "border-transparent text-gray-600 hover:text-gray-900"}`}
+                className={`shrink-0 border-b-2 px-5 py-3 font-semibold ${visibleTab === "glossary" ? "border-green-700 text-green-800" : "border-transparent text-gray-600 hover:text-gray-900"}`}
               >
                 Glosario
               </button>
               <button
+                disabled={!!guide}
                 onClick={() => handleWorkspaceTabChange("study")}
-                className={`shrink-0 border-b-2 px-5 py-3 font-semibold ${workspaceTab === "study" || workspaceTab === "first-exam" ? "border-green-700 text-green-800" : "border-transparent text-gray-600 hover:text-gray-900"}`}
+                className={`shrink-0 border-b-2 px-5 py-3 font-semibold ${visibleTab === "study" || visibleTab === "first-exam" ? "border-green-700 text-green-800" : "border-transparent text-gray-600 hover:text-gray-900"}`}
               >
                 Estudio
               </button>
             </nav>
 
+            {guide && <HerbariumGuide key={user.id} step={guide} advance={setGuide} userName={defaultUserName} />}
+            <div hidden={!!guide}>
             {workspaceTab === "glossary" ? (
               <Glossary />
             ) : workspaceTab === "study" || workspaceTab === "first-exam" ? (
@@ -710,46 +742,55 @@ export default function Home() {
               </div>
             )}
 
+            </div>
             <nav
               className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-6 border-t border-gray-200 bg-white shadow-[0_-4px_16px_rgba(0,0,0,0.08)] lg:hidden"
               aria-label="Navegación principal"
             >
               <button
                 type="button"
+                data-guide-choice={target === "identifier"}
+                disabled={!!guide && target !== "identifier"}
                 onClick={() => handleWorkspaceTabChange("identifier")}
-                className={`flex min-h-16 flex-col items-center justify-center gap-1 px-0.5 pb-[env(safe-area-inset-bottom)] text-[10px] font-medium sm:text-xs ${workspaceTab === "identifier" ? "text-green-800" : "text-gray-600"}`}
+                className={`flex min-h-16 flex-col items-center justify-center gap-1 px-0.5 pb-[env(safe-area-inset-bottom)] text-[10px] font-medium sm:text-xs ${visibleTab === "identifier" ? "text-green-800" : "text-gray-600"}`}
               >
                 <ScanSearch aria-hidden="true" size={20} />
                 Identificar
               </button>
               <button
                 type="button"
+                data-guide-choice={target === "records"}
+                disabled={!!guide && target !== "records"}
                 onClick={() => handleWorkspaceTabChange("records")}
-                className={`flex min-h-16 flex-col items-center justify-center gap-1 px-0.5 pb-[env(safe-area-inset-bottom)] text-[10px] font-medium sm:text-xs ${workspaceTab === "records" ? "text-green-800" : "text-gray-600"}`}
+                className={`flex min-h-16 flex-col items-center justify-center gap-1 px-0.5 pb-[env(safe-area-inset-bottom)] text-[10px] font-medium sm:text-xs ${visibleTab === "records" ? "text-green-800" : "text-gray-600"}`}
               >
                 <Library aria-hidden="true" size={20} />
                 Plantas
               </button>
               <button
                 type="button"
+                data-guide-choice={target === "community"}
+                disabled={!!guide && target !== "community"}
                 onClick={() => handleWorkspaceTabChange("community")}
-                className={`flex min-h-16 flex-col items-center justify-center gap-1 px-0.5 pb-[env(safe-area-inset-bottom)] text-[10px] font-medium sm:text-xs ${workspaceTab === "community" ? "text-green-800" : "text-gray-600"}`}
+                className={`flex min-h-16 flex-col items-center justify-center gap-1 px-0.5 pb-[env(safe-area-inset-bottom)] text-[10px] font-medium sm:text-xs ${visibleTab === "community" ? "text-green-800" : "text-gray-600"}`}
               >
                 <Users aria-hidden="true" size={20} />
                 Comunidad
               </button>
               <button
                 type="button"
+                disabled={!!guide}
                 onClick={() => handleWorkspaceTabChange("glossary")}
-                className={`flex min-h-16 flex-col items-center justify-center gap-1 px-0.5 pb-[env(safe-area-inset-bottom)] text-[10px] font-medium sm:text-xs ${workspaceTab === "glossary" ? "text-green-800" : "text-gray-600"}`}
+                className={`flex min-h-16 flex-col items-center justify-center gap-1 px-0.5 pb-[env(safe-area-inset-bottom)] text-[10px] font-medium sm:text-xs ${visibleTab === "glossary" ? "text-green-800" : "text-gray-600"}`}
               >
                 <BookOpen aria-hidden="true" size={20} />
                 Glosario
               </button>
               <button
                 type="button"
+                disabled={!!guide}
                 onClick={() => handleWorkspaceTabChange("study")}
-                className={`flex min-h-16 flex-col items-center justify-center gap-1 px-0.5 pb-[env(safe-area-inset-bottom)] text-[10px] font-medium sm:text-xs ${workspaceTab === "study" || workspaceTab === "first-exam" ? "text-green-800" : "text-gray-600"}`}
+                className={`flex min-h-16 flex-col items-center justify-center gap-1 px-0.5 pb-[env(safe-area-inset-bottom)] text-[10px] font-medium sm:text-xs ${visibleTab === "study" || visibleTab === "first-exam" ? "text-green-800" : "text-gray-600"}`}
               >
                 <GraduationCap aria-hidden="true" size={20} />
                 Estudio

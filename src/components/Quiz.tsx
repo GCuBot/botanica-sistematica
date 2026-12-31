@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { cladosTree, especiesData } from "@/data/clados";
 import { SECOND_EDITION_ROOT_NODE_ID } from "@/data/secondEdition";
 import { CladoNode, Especie } from "@/types";
@@ -10,7 +10,10 @@ import SpeciesRouteSearch from "@/components/SpeciesRouteSearch";
 import ScientificName from "@/components/ScientificName";
 import { getSpeciesCommonName } from "@/lib/commonNames";
 
+import type { KeyRouteStep } from "@/lib/keyRoutes";
+
 interface QuizProps {
+  guide?: { steps: KeyRouteStep[]; hints: string[]; resultNote?: ReactNode };
   onComplete: (especie: Especie) => void;
   rootNodeId?: string;
 }
@@ -86,6 +89,7 @@ function labelHistoryEntry(entry: HistoryEntry, index: number) {
 }
 
 export default function Quiz({
+  guide,
   onComplete,
   rootNodeId = SECOND_EDITION_ROOT_NODE_ID,
 }: QuizProps) {
@@ -97,6 +101,8 @@ export default function Quiz({
   const [commonNameDraft, setCommonNameDraft] = useState<string | null>(null);
   const [isRouteOpen, setIsRouteOpen] = useState(false);
 
+  const [retry, setRetry] = useState(false);
+  const target = guide?.steps[history.length - 1];
   const currentNode: CladoNode | undefined = cladosTree[currentNodeId];
   const keyPath = buildKeyPath(history);
   const milestones = history
@@ -127,6 +133,8 @@ export default function Quiz({
         <h2 className="mb-3 text-2xl font-bold text-green-700">
           ¡Especie identificada!
         </h2>
+        {guide && <p className="mb-3 font-semibold text-emerald-800">¡Llegaste a la especie! Revisá el resultado y tocá «Continuar a Formulario» al final de la ficha.</p>}
+        {guide?.resultNote && <p className="mb-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">{guide.resultNote}</p>}
         {keyPath && (
           <p className="mb-4 text-sm text-gray-700">
             Recorrido en la clave: <span className="font-semibold text-gray-900">{keyPath}</span>
@@ -210,6 +218,11 @@ export default function Quiz({
     const nextOption = opcion === "A" ? currentNode.opcionA : currentNode.opcionA_prima;
     const optionKeySteps = getOptionKeySteps(currentNode);
     const keyStep = optionKeySteps[opcion];
+    if (guide && (target?.keyStep !== keyStep || target.choice !== nextOption.label)) {
+      setRetry(true);
+      return;
+    }
+    setRetry(false);
     const nextMilestone = nextOption.nextNodeId
       ? cladosTree[nextOption.nextNodeId]?.milestone
       : undefined;
@@ -253,6 +266,7 @@ export default function Quiz({
   };
 
   const goToHistoryIndex = (index: number) => {
+    setRetry(false);
     const newHistory = history.slice(0, index + 1);
     setHistory(newHistory);
     setCurrentNodeId(newHistory[newHistory.length - 1].nodeId);
@@ -266,11 +280,21 @@ export default function Quiz({
 
   return (
     <div className="rounded-lg bg-white p-4 shadow-lg sm:p-5">
-      <SpeciesRouteSearch
+      {guide ? (
+        <div className="mb-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">
+          <p role="status">Decisión {history.length} de {guide.steps.length}
+            {retry && " · Esa opción no coincide con la muestra. Revisá la descripción e intentá otra vez."}
+          </p>
+          <details key={currentNodeId} className="mt-1">
+            <summary className="cursor-pointer font-semibold">Ver pista</summary>
+            <p className="mt-2">{guide.hints[history.length - 1]}</p>
+          </details>
+        </div>
+      ) : <SpeciesRouteSearch
         onRouteOpenChange={setIsRouteOpen}
         onRegister={onComplete}
         rootNodeId={rootNodeId}
-      />
+      />}
 
       {!isRouteOpen && (
         <>
@@ -282,6 +306,7 @@ export default function Quiz({
 
       <div className="space-y-2.5">
         <button
+
           onClick={() => handleOption("A")}
           className="flex min-h-16 w-full items-center rounded-md bg-blue-600 px-4 py-2.5 text-left text-sm leading-snug text-white hover:bg-blue-700 sm:text-base"
         >
@@ -290,6 +315,7 @@ export default function Quiz({
 
         {!singleAction && (
           <button
+
             onClick={() => handleOption("A_prima")}
             className="flex min-h-16 w-full items-center rounded-md bg-purple-600 px-4 py-2.5 text-left text-sm leading-snug text-white hover:bg-purple-700 sm:text-base"
           >
